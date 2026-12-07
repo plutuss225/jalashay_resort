@@ -37,6 +37,7 @@ export default function GalleryPage() {
                   <LazyVideo
                     src={item.src}
                     alt={item.alt}
+                    clickToPlay
                     className="group-hover:scale-105 transition-transform duration-700"
                   />
                 ) : (

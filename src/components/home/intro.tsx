@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useScrollY } from "@/hooks/use-scroll-y";
 import Image from "next/image";
-import villa from "@/assets/slider-5.webp";
+import villa from "@/assets/sliderImage/slider-5.webp";
 import backwater from "@/assets/wedding-lawn.webp";
 
 export function Intro() {

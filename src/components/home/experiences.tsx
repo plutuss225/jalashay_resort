@@ -1,7 +1,7 @@
 "use client";
 
 import backwater from "@/assets/sliderImage/slider-3.webp";
-import aerial from "@/assets/outsideImages/Screenshot 2026-07-02 123259.png";
+import aerial from "@/assets/outsideImages/lakeside-palms-canopy.webp";
 import yoga from "@/assets/outsideImages/020A6262.webp";
 import villa from "@/assets/wedding-lawn.webp";
 
@@ -39,6 +39,7 @@ export function Experiences() {
             <Link
               key={it.t}
               href={`/experiences/${it.slug}`}
+              prefetch={false}
               className="group relative aspect-[3/4] overflow-hidden rounded-2xl cursor-pointer block"
             >
               <Image

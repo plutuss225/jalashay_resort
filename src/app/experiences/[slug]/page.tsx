@@ -71,7 +71,7 @@ export default async function ExperiencePage({ params }: PageProps) {
             <p className="text-xs uppercase tracking-[0.1em] text-muted-foreground mb-6 leading-relaxed">
               Available exclusively for guests staying at Jalashay Resort or booking events.
             </p>
-            <Link href="/#book" className="btn-gold hover:[&]:btn-gold-hover text-xs uppercase tracking-[0.2em] w-full text-center block py-3">
+            <Link href="/#book" prefetch={false} className="btn-gold hover:[&]:btn-gold-hover text-xs uppercase tracking-[0.2em] w-full text-center block py-3">
               Book Stay
             </Link>
           </div>

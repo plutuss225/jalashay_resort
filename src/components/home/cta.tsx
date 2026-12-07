@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import aerial from "@/assets/outsideImages/slider-2.webp";
 import { useBookingModal } from "@/context/BookingModalContext";
 
@@ -11,10 +12,14 @@ export function CTA() {
       id="book"
       className="relative py-32 px-6 lg:px-10 flex items-center justify-center overflow-hidden min-h-[450px]"
     >
-      {/* Background image — position:absolute is iOS-safe (no compositor crash) */}
-      <div
-        className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${aerial.src})` }}
+      {/* Background image — lazy loaded and iOS-safe */}
+      <Image
+        src={aerial}
+        alt="Jalashay Resort Lakeside"
+        fill
+        loading="lazy"
+        sizes="100vw"
+        className="object-cover"
       />
 
       {/* Overlay */}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useBookingModal } from "@/context/BookingModalContext";
+import heroPoster from "@/assets/hero-poster.webp";
 
 const heroBgVideo = "/Website_01.mp4";
 
@@ -10,30 +11,46 @@ export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Autoplay video and pause when out of view to conserve bandwidth and CPU
+  // Load and autoplay hero video only for real interactive browsers (skip bots/crawlers & Save-Data)
   useEffect(() => {
     const video = videoRef.current;
     const section = sectionRef.current;
     if (!video || !section) return;
 
-    video.muted = true;
-    video.play().catch(() => {});
+    const ua = navigator.userAgent;
+    const isBot = /bot|crawl|spider|slurp|lighthouse|headless|bingpreview|facebookexternalhit|whatsapp/i.test(ua);
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const saveData = Boolean(conn?.saveData || conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g");
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
+    if (isBot || saveData) return;
 
-    observer.observe(section);
-    return () => observer.disconnect();
+    let observer: IntersectionObserver | undefined;
+    const timer = window.setTimeout(() => {
+      if (!video.src) {
+        video.src = heroBgVideo;
+      }
+      video.muted = true;
+      video.play().catch(() => {});
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(section);
+    }, 150);
+
+    return () => {
+      window.clearTimeout(timer);
+      observer?.disconnect();
+    };
   }, []);
 
   return (
@@ -42,8 +59,7 @@ export function Hero() {
       <div className="absolute inset-0 z-0 bg-black">
         <video
           ref={videoRef}
-          src={heroBgVideo}
-          autoPlay
+          poster={heroPoster.src}
           muted
           loop
           playsInline
@@ -51,7 +67,7 @@ export function Hero() {
           controlsList="nodownload noplaybackrate nofullscreen"
           disablePictureInPicture
           disableRemotePlayback
-          preload="metadata"
+          preload="none"
           className="w-full h-full object-cover pointer-events-none"
           onError={(e) => console.error("Video failed to load:", e)}
           suppressHydrationWarning

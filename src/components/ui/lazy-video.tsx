@@ -8,6 +8,7 @@ interface LazyVideoProps {
   alt?: string;
   className?: string;
   containerClassName?: string;
+  clickToPlay?: boolean;
 }
 
 export function LazyVideo({
@@ -16,6 +17,7 @@ export function LazyVideo({
   alt = "",
   className = "",
   containerClassName = "",
+  clickToPlay = false,
 }: LazyVideoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -23,6 +25,7 @@ export function LazyVideo({
   const [shouldLoad, setShouldLoad] = useState(false);
 
   useEffect(() => {
+    if (clickToPlay) return;
     const el = containerRef.current;
     if (!el) return;
 
@@ -44,14 +47,19 @@ export function LazyVideo({
         });
       },
       {
-        rootMargin: "150px", // Only load shortly before coming into view
+        rootMargin: "100px",
         threshold: 0.1,
       }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [clickToPlay]);
+
+  const handlePlayClick = () => {
+    setShouldLoad(true);
+    setIsInView(true);
+  };
 
   return (
     <div
@@ -67,6 +75,7 @@ export function LazyVideo({
           muted
           loop
           playsInline
+          controls={clickToPlay}
           webkit-playsinline="true"
           preload="none"
           controlsList="nodownload noplaybackrate nofullscreen"
@@ -77,17 +86,27 @@ export function LazyVideo({
           suppressHydrationWarning
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center bg-black/10">
-          <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center">
+        <button
+          type="button"
+          onClick={handlePlayClick}
+          aria-label={`Play ${alt || "video"}`}
+          className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-neutral-900 to-neutral-800 text-white/80 hover:text-white transition cursor-pointer"
+        >
+          <div className="w-12 h-12 rounded-full border border-white/30 bg-black/40 flex items-center justify-center group-hover:scale-110 transition-transform">
             <svg
-              className="w-4 h-4 text-white/50 ml-0.5"
+              className="w-5 h-5 text-[color:var(--gold)] ml-0.5"
               fill="currentColor"
               viewBox="0 0 24 24"
             >
               <path d="M8 5v14l11-7z" />
             </svg>
           </div>
-        </div>
+          {alt && (
+            <span className="text-[10px] uppercase tracking-[0.2em] text-white/70 px-4 text-center">
+              {alt}
+            </span>
+          )}
+        </button>
       )}
     </div>
   );

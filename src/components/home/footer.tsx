@@ -67,10 +67,10 @@ export function Footer() {
             <a href="https://www.facebook.com/people/Jalashay-Resort/61578448988796/?rdid=oNaznBWEbRkVib8H&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F196Yxy8Zqd%2F" target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--gold)]">
               Facebook
             </a>
-            <Link href="/privacy" className="hover:text-[color:var(--gold)]">
+            <Link href="/privacy" prefetch={false} className="hover:text-[color:var(--gold)]">
               Privacy & Policy
             </Link>
-            <Link href="/faq" className="hover:text-[color:var(--gold)]">
+            <Link href="/faq" prefetch={false} className="hover:text-[color:var(--gold)]">
               FAQ
             </Link>
           </div>
