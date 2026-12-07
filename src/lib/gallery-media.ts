@@ -2,7 +2,7 @@
 import spa from "@/assets/spa.jpg";
 import hero from "@/assets/hero.jpg";
 import image020A6170Webp from "@/assets/jalashay-resort-room-vista.webp";
-import slider5 from "@/assets/slider-5.webp";
+import slider5 from "@/assets/sliderImage/slider-5.webp";
 import weddingLawn from "@/assets/wedding-lawn.webp";
 
 // Room Images
@@ -54,16 +54,16 @@ export interface MediaItem {
 }
 
 export const galleryMedia: MediaItem[] = [
-  // Videos from public folder
-  { type: "video", src: "/jalashay-resort-lake-view.webm", alt: "Jalashay Lakeside View" },
-  { type: "video", src: "/jalashay-resort-lawn-sunset.webm", alt: "Lakeside Lawn Sunset" },
-  { type: "video", src: "/jalashay-resort-trees.webm", alt: "Grove Canopy Video" },
-  { type: "video", src: "/jalashay-resort-tranquil-water-vista.webm", alt: "Tranquil Water Vista" },
-  { type: "video", src: "/jalashay-resort-evening-celebrations.webm", alt: "Evening Lawn Celebrations" },
+  // Videos from public folder (lightest clip first for homepage preview)
+  { type: "video", src: "/jalashay-resort-lakeside-breeze.webm", alt: "Lakeside Breeze Video" },
   { type: "video", src: "/jalashay-resort-pathways-walk.webm", alt: "Resort Pathways Walk" },
   { type: "video", src: "/jalashay-resort-heritage-architecture-tour.webm", alt: "Heritage Architecture Tour" },
-  { type: "video", src: "/jalashay-resort-lakeside-breeze.webm", alt: "Lakeside Breeze Video" },
+  { type: "video", src: "/jalashay-resort-evening-celebrations.webm", alt: "Evening Lawn Celebrations" },
+  { type: "video", src: "/jalashay-resort-lawn-sunset.webm", alt: "Lakeside Lawn Sunset" },
+  { type: "video", src: "/jalashay-resort-trees.webm", alt: "Grove Canopy Video" },
   { type: "video", src: "/jalashay-resort-drone-aerial-flight.webm", alt: "Resort drone aerial flight" },
+  { type: "video", src: "/jalashay-resort-tranquil-water-vista.webm", alt: "Tranquil Water Vista" },
+  { type: "video", src: "/jalashay-resort-lake-view.webm", alt: "Jalashay Lakeside View" },
 
   // Images
   { type: "image", src: spa, alt: "Wellness Spa Sanctuary" },

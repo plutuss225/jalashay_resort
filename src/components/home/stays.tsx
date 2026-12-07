@@ -66,7 +66,7 @@ export function Stays() {
               className="group bg-card rounded-2xl overflow-hidden border border-border/50 shadow-sm hover:shadow-md transition duration-300 flex flex-col"
             >
               {/* Room Image with Hover Overlay */}
-              <Link href={`/rooms/${room.slug}`} className="relative aspect-[4/3] overflow-hidden cursor-pointer block">
+              <Link href={`/rooms/${room.slug}`} prefetch={false} className="relative aspect-[4/3] overflow-hidden cursor-pointer block">
                 <Image
                   src={room.img}
                   alt={room.name}
@@ -87,7 +87,7 @@ export function Stays() {
               {/* Room Details */}
               <div className="p-6 flex-grow flex flex-col justify-between">
                 <div>
-                  <Link href={`/rooms/${room.slug}`}>
+                  <Link href={`/rooms/${room.slug}`} prefetch={false}>
                     <h3 className="font-display text-2xl text-foreground group-hover:text-[color:var(--gold)] transition-colors">
                       {room.name}
                     </h3>
@@ -103,6 +103,7 @@ export function Stays() {
                   </div>
                   <Link
                     href={`/rooms/${room.slug}`}
+                    prefetch={false}
                     className="text-xs uppercase tracking-[0.2em] text-[color:var(--gold)] hover:text-foreground font-semibold transition"
                   >
                     Details

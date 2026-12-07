@@ -75,6 +75,7 @@ export function Gallery() {
         <div className="text-center mt-12">
           <Link
             href="/gallery"
+            prefetch={false}
             className="rounded-full border border-border/80 text-foreground text-xs uppercase tracking-[0.2em] px-8 py-3.5 font-medium hover:bg-foreground hover:text-background transition-colors inline-block"
           >
             View All Media

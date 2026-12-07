@@ -1,4 +1,4 @@
-import backwater from "@/assets/outsideImages/slider-5.webp";
+import backwater from "@/assets/sliderImage/slider-5.webp";
 import aerial from "@/assets/outsideImages/020A6056.webp";
 import yoga from "@/assets/outsideImages/020A6238.webp";
 import villa from "@/assets/wedding-lawn.webp";

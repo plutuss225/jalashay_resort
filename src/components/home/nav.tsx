@@ -59,7 +59,7 @@ export function Nav() {
       <div
         className={`max-w-6xl mx-auto flex items-center justify-between px-6 h-14 rounded-full transition-all duration-500 ${isLight || menuOpen ? "bg-background/90 backdrop-blur-md border border-border/60 shadow-[var(--shadow-soft)]" : "bg-background/20 backdrop-blur-sm border border-white/20"}`}
       >
-        <Link href="/" className="flex items-center gap-2 z-50">
+        <Link href="/" prefetch={false} className="flex items-center gap-2 z-50">
           <Image
             src="/Jalashay_Logo.webp"
             alt="Jalashay Resort"
@@ -74,28 +74,32 @@ export function Nav() {
           className={`hidden md:flex gap-8 text-xs uppercase tracking-[0.2em] font-medium transition-colors ${isLight ? "text-foreground/80" : "text-white/90"}`}
         >
           <Link
-            href="/#stays"
+            href={isHome ? "#stays" : "/#stays"}
+            prefetch={false}
             onClick={(e) => handleScrollClick(e, "stays")}
             className="relative pb-1 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:scale-x-0 after:bg-[color:var(--gold)] after:transition-transform after:duration-300 hover:after:scale-x-100 transition"
           >
             Stays
           </Link>
           <Link
-            href="/#experiences"
+            href={isHome ? "#experiences" : "/#experiences"}
+            prefetch={false}
             onClick={(e) => handleScrollClick(e, "experiences")}
             className="relative pb-1 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:scale-x-0 after:bg-[color:var(--gold)] after:transition-transform after:duration-300 hover:after:scale-x-100 transition"
           >
             Experiences
           </Link>
           <Link
-            href="/#gallery"
+            href={isHome ? "#gallery" : "/#gallery"}
+            prefetch={false}
             onClick={(e) => handleScrollClick(e, "gallery")}
             className="relative pb-1 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:scale-x-0 after:bg-[color:var(--gold)] after:transition-transform after:duration-300 hover:after:scale-x-100 transition"
           >
             Gallery
           </Link>
           <Link
-            href="/#contact"
+            href={isHome ? "#contact" : "/#contact"}
+            prefetch={false}
             onClick={(e) => handleScrollClick(e, "contact")}
             className="relative pb-1 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:scale-x-0 after:bg-[color:var(--gold)] after:transition-transform after:duration-300 hover:after:scale-x-100 transition"
           >
@@ -169,7 +173,8 @@ export function Nav() {
             ].map(({ label, id }, i) => (
               <Link
                 key={id}
-                href={`/#${id}`}
+                href={isHome ? `#${id}` : `/#${id}`}
+                prefetch={false}
                 onClick={(e) => {
                   closeMenu();
                   handleScrollClick(e, id);

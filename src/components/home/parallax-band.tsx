@@ -1,5 +1,6 @@
 "use client";
 
+import Image, { StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 // Safe parallax for all browsers including iOS Safari.
@@ -53,7 +54,7 @@ export function ParallaxBand({
   title,
   sub,
 }: {
-  image?: string;
+  image?: string | StaticImageData;
   kicker: string;
   title: string;
   sub: string;
@@ -65,18 +66,27 @@ export function ParallaxBand({
       ref={sectionRef}
       className="relative py-28 md:py-40 px-6 flex items-center justify-center overflow-hidden min-h-[75vh]"
     >
-      {/* Background — position:absolute is safe on iOS (no compositor crash) */}
-      <div
-        className="absolute inset-0 w-full bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url(${image})`,
-          // On desktop: subtle JS parallax shift; on mobile: static
-          transform: isMobile ? "none" : `translateY(${offset}px) scale(1.12)`,
-          height: isMobile ? "100%" : "130%",
-          top: isMobile ? "0" : "-15%",
-          willChange: isMobile ? "auto" : "transform",
-        }}
-      />
+      {/* Background — lazy-loaded Image with position:absolute (iOS-safe, avoids eager CSS background fetch) */}
+      {image && (
+        <div
+          className="absolute inset-0 w-full overflow-hidden"
+          style={{
+            transform: isMobile ? "none" : `translateY(${offset}px) scale(1.12)`,
+            height: isMobile ? "100%" : "130%",
+            top: isMobile ? "0" : "-15%",
+            willChange: isMobile ? "auto" : "transform",
+          }}
+        >
+          <Image
+            src={image}
+            alt={title}
+            fill
+            loading="lazy"
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+      )}
 
       {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/35 to-black/50" />

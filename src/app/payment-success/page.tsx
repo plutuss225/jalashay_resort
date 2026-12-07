@@ -48,6 +48,7 @@ function PaymentSuccessContent() {
       <div className="mt-8">
         <Link
           href="/"
+          prefetch={false}
           className="btn-gold hover:[&]:btn-gold-hover text-xs uppercase tracking-[0.2em] inline-block px-8 py-3.5 transition-all w-full text-center"
         >
           Return Home
