@@ -35,7 +35,7 @@ export const experiences: ExperienceItem[] = [
     duration: "5:00 – 6:30 PM Daily",
     description:
       "Take in sunset over Panshet backwaters (5:00 – 6:15 PM), enjoy high tea (5:30 – 6:30 PM), and gather for the serene Mahadev aarti by the lake at 6:30 PM.",
-    image: "/images/hero/intro-courtyard.jpg",
+    image: "/images/hero/IMG_0439.jpg",
     alt: "Serene evening courtyard at Jalashay Resort, Panshet",
   },
   {
@@ -45,7 +45,7 @@ export const experiences: ExperienceItem[] = [
     duration: "7:30 PM – 12:00 AM",
     description:
       "Sing along at karaoke or Saturday live music (7:30 – 9:00 PM), dine at the buffet (9:00 – 10:30 PM), and unwind with open-air cinema and bonfire under the stars.",
-    image: "/images/hero/hero-sanctuary.jpg",
+    image: "/images/hero/IMG_0054.JPG",
     alt: "Twilight view by the water at Jalashay Resort, Panshet",
   },
   {
@@ -55,7 +55,7 @@ export const experiences: ExperienceItem[] = [
     duration: "7:00 AM & 3:00 – 5:00 PM",
     description:
       "Start the day with a refreshing 7:00 AM sunrise trek, cycle across the three lawns, and spend golden afternoons by the lakeside pool (open 8:00 AM – 8:00 PM).",
-    image: "/images/pools/pool-river.jpg",
+    image: "/images/pools/IMG_0153.JPG",
     alt: "Lush green resort grounds and water views at Jalashay Resort, Panshet",
   },
 ];
@@ -114,6 +114,7 @@ export interface GalleryItem {
   caption: string;
   category: string;
   span: "large" | "tall" | "wide" | "normal";
+  type?: "image" | "video";
 }
 
 export const galleryItems: GalleryItem[] = [

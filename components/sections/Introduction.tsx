@@ -55,7 +55,7 @@ export default function Introduction() {
           {/* Asymmetric Image Composition */}
           <div className="relative lg:col-span-7">
             <RevealImage
-              src="/images/hero/intro-courtyard.jpg"
+              src="/images/hero/IMG_0450.JPG"
               alt="Peaceful courtyard and lawns at Jalashay Resort, Panshet backwaters"
               aspectClass="aspect-[4/3] lg:aspect-[16/11]"
               sizes="(max-width: 1024px) 100vw, 58vw"
@@ -68,7 +68,7 @@ export default function Introduction() {
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
-                  src="/images/hero/estate-lagoon.jpg"
+                  src="/images/hero/IMG_0049.JPG"
                   alt="Calm water horizon along Panshet backwaters"
                   fill
                   sizes="(max-width: 768px) 100vw, 24vw"

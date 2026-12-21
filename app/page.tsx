@@ -15,8 +15,11 @@ import ReviewsSection from "@/components/sections/ReviewsSection";
 import ScrollProgress from "@/components/common/ScrollProgress";
 import BackToTop from "@/components/common/BackToTop";
 import CustomCursor from "@/components/common/CustomCursor";
+import { getGalleryMedia } from "@/lib/gallery";
 
 export default function Home() {
+  const galleryMedia = getGalleryMedia();
+
   return (
     <>
       <ScrollProgress />
@@ -33,7 +36,7 @@ export default function Home() {
         <SpaSection />
         <ExperiencesSection />
         <OffersSection />
-        <GallerySection />
+        <GallerySection items={galleryMedia} />
         <ReviewsSection />
       </main>
       <Footer />

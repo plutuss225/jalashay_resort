@@ -210,9 +210,7 @@ export default function Footer() {
               </div>
 
               <div className="mt-8 flex md:justify-end">
-                <div className="inline-flex flex-col items-center rounded-full border border-[var(--color-gold)]/35 px-4 py-1.5">
-                  <JalashayCrest className="h-9 w-12" stroke="#C4AB7D" />
-                </div>
+                <JalashayCrest className="h-16 w-16" stroke="#FFFFFF" />
               </div>
             </div>
           </div>

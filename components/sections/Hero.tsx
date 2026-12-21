@@ -21,7 +21,7 @@ export default function Hero() {
       <div className="absolute inset-0">
         <div className="animate-ken-burns relative h-full w-full will-change-transform">
           <Image
-            src="/images/hero/hero-sanctuary.jpg"
+            src="/images/hero/IMG_0405.JPG"
             alt="Jalashay Resort infinity pool and tropical horizon"
             fill
             priority
@@ -48,7 +48,7 @@ export default function Hero() {
       {/* Top-Center Auto-Drawing Crest Logo */}
       <div className="absolute top-10 sm:top-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-white">
         <JalashayCrest
-          className="h-24 w-28 sm:h-28 sm:w-32 drop-shadow-[0_2px_14px_rgba(0,0,0,0.22)]"
+          className="h-24 w-24 sm:h-28 sm:w-28 drop-shadow-[0_2px_14px_rgba(0,0,0,0.22)]"
           stroke="#FFFFFF"
           animateDraw
         />

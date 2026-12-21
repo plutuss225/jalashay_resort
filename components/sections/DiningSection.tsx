@@ -13,7 +13,7 @@ import { smoothScrollTo } from "@/lib/utils";
 import "swiper/css";
 import "swiper/css/pagination";
 
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 
 export default function DiningSection() {
   const swiperRef = useRef<SwiperType | null>(null);
@@ -32,7 +32,7 @@ export default function DiningSection() {
             description="Stay + Breakfast (8:30 – 10:00 AM) is included with every cottage. Upgrade to our Full Meal Plan (Lunch + High Tea + Dinner) at ₹1,500 veg / ₹1,650 non-veg per guest (+ GST)."
           />
 
-          <div className="flex items-center gap-3 self-start md:self-auto">
+          <div className="hidden items-center gap-3 md:flex md:self-auto">
             <button
               type="button"
               onClick={() => swiperRef.current?.slidePrev()}
@@ -52,15 +52,35 @@ export default function DiningSection() {
           </div>
         </div>
 
-        <div className="mt-12 md:mt-14">
+        <div className="relative mt-10 md:mt-14">
+          {isClient && (
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex aspect-[4/3] w-full items-center justify-between px-2.5 md:hidden">
+              <button
+                type="button"
+                onClick={() => swiperRef.current?.slidePrev()}
+                aria-label="Previous dining venue"
+                className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/90 text-[var(--color-charcoal)] shadow-md backdrop-blur-sm transition-all active:scale-95 hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-white cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" strokeWidth={1.6} />
+              </button>
+              <button
+                type="button"
+                onClick={() => swiperRef.current?.slideNext()}
+                aria-label="Next dining venue"
+                className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/90 text-[var(--color-charcoal)] shadow-md backdrop-blur-sm transition-all active:scale-95 hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-white cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" strokeWidth={1.6} />
+              </button>
+            </div>
+          )}
           {isClient ? (
             <Swiper
               modules={[Navigation, Pagination]}
               onSwiper={(swiper) => {
                 swiperRef.current = swiper;
               }}
-              spaceBetween={28}
-              slidesPerView={1.08}
+              spaceBetween={20}
+              slidesPerView={1}
               pagination={{ clickable: true }}
               breakpoints={{
                 640: { slidesPerView: 1.5, spaceBetween: 24 },

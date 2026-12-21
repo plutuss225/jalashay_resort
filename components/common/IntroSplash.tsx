@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { LUXURY_EASE } from "@/lib/animations";
 
@@ -13,105 +14,25 @@ export function JalashayCrest({
   stroke?: string;
   animateDraw?: boolean;
 }) {
-  const pathProps = animateDraw
-    ? {
-        initial: { pathLength: 0, opacity: 0 },
-        animate: { pathLength: 1, opacity: 1 },
-      }
-    : {
-        initial: { pathLength: 1, opacity: 1 },
-        animate: { pathLength: 1, opacity: 1 },
-      };
+  const isDark =
+    stroke.toLowerCase() === "#242421" || stroke.toLowerCase() === "#000000";
 
   return (
-    <svg
-      viewBox="0 0 140 112"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
+    <motion.div
+      initial={animateDraw ? { opacity: 0, scale: 0.9 } : { opacity: 1, scale: 1 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.9, ease: LUXURY_EASE }}
+      className={`relative aspect-square shrink-0 ${className}`}
     >
-      {/* Ornate arched canopy dome */}
-      <motion.path
-        d="M24 72 C24 38, 45 18, 70 18 C95 18, 116 38, 116 72"
-        stroke={stroke}
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        {...pathProps}
-        transition={{ duration: 1.1, ease: LUXURY_EASE }}
+      <Image
+        src="/images/hero/jalashay-logo.png"
+        alt="Jalashay Resort logo"
+        fill
+        sizes="(max-width: 768px) 112px, 160px"
+        priority={animateDraw}
+        className={`object-contain ${isDark ? "invert opacity-90" : ""}`}
       />
-      {/* Inner arch */}
-      <motion.path
-        d="M34 72 C34 45, 50 28, 70 28 C90 28, 106 45, 106 72"
-        stroke={stroke}
-        strokeWidth="1"
-        strokeOpacity="0.7"
-        strokeLinecap="round"
-        {...pathProps}
-        transition={{ duration: 1.0, delay: 0.15, ease: LUXURY_EASE }}
-      />
-      {/* Center lotus petal */}
-      <motion.path
-        d="M70 30 C59 45, 59 61, 70 72 C81 61, 81 45, 70 30 Z"
-        stroke={stroke}
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-        {...pathProps}
-        transition={{ duration: 0.95, delay: 0.2, ease: LUXURY_EASE }}
-      />
-      {/* Left lotus petal */}
-      <motion.path
-        d="M68 72 C52 69, 43 57, 45 43 C56 47, 64 58, 68 72 Z"
-        stroke={stroke}
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-        {...pathProps}
-        transition={{ duration: 0.9, delay: 0.32, ease: LUXURY_EASE }}
-      />
-      {/* Right lotus petal */}
-      <motion.path
-        d="M72 72 C88 69, 97 57, 95 43 C84 47, 76 58, 72 72 Z"
-        stroke={stroke}
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-        {...pathProps}
-        transition={{ duration: 0.9, delay: 0.32, ease: LUXURY_EASE }}
-      />
-      {/* Horizon water line */}
-      <motion.path
-        d="M18 78 C36 74, 52 82, 70 77 C88 72, 104 81, 122 77"
-        stroke={stroke}
-        strokeWidth="1.25"
-        strokeLinecap="round"
-        {...pathProps}
-        transition={{ duration: 0.95, delay: 0.45, ease: LUXURY_EASE }}
-      />
-      {/* Crown finial dot */}
-      <motion.circle
-        cx="70"
-        cy="12"
-        r="2.2"
-        fill={stroke}
-        initial={animateDraw ? { scale: 0, opacity: 0 } : { scale: 1, opacity: 1 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.45, delay: 0.95, ease: LUXURY_EASE }}
-      />
-      {/* Center wordmark */}
-      <motion.text
-        x="70"
-        y="97"
-        textAnchor="middle"
-        fill={stroke}
-        fontSize="14.5"
-        letterSpacing="5.5"
-        fontFamily="var(--font-serif-display), Georgia, serif"
-        initial={animateDraw ? { opacity: 0, y: 6 } : { opacity: 1, y: 0 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.7, ease: LUXURY_EASE }}
-      >
-        JALASHAY
-      </motion.text>
-    </svg>
+    </motion.div>
   );
 }
 
@@ -197,7 +118,7 @@ export default function IntroSplash() {
           className="relative z-10 flex flex-col items-center"
         >
           <JalashayCrest
-            className="h-28 w-36 sm:h-32 sm:w-40"
+            className="h-28 w-28 sm:h-32 sm:w-32"
             stroke="#FFFFFF"
             animateDraw
           />

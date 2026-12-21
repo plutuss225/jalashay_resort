@@ -65,9 +65,9 @@ export const hotels: HotelItem[] = [
     ],
     gallery: [
       {
-        src: "/images/hotels/jal-kunj.jpg",
-        alt: "Interior of Jal Kunj couple cottage at Jalashay Resort",
-        caption: "Jal Kunj Cottage Interior",
+        src: "/images/hotels/jal_kunj.jpg",
+        alt: "Exterior view of Jal Kunj couple cottage at Jalashay Resort",
+        caption: "Jal Kunj Cottage Exterior",
       },
       {
         src: "/images/pools/lakeside-pool.webp",
@@ -85,8 +85,8 @@ export const hotels: HotelItem[] = [
         caption: "Aerial Resort View",
       },
     ],
-    image: "/images/hotels/jal-kunj.jpg",
-    alt: "Real interior photo of Jal Kunj couple cottage at Jalashay Resort, Panshet",
+    image: "/images/hotels/jal_kunj.jpg",
+    alt: "Exterior photo of Jal Kunj couple cottage at Jalashay Resort, Panshet",
     href: "/jal_kunj",
   },
   {
@@ -120,7 +120,7 @@ export const hotels: HotelItem[] = [
     ],
     gallery: [
       {
-        src: "/images/hotels/jal-vatika.jpg",
+        src: "/images/hotels/jal_vatika.jpg",
         alt: "Exterior view of Jal Vatika duplex cottage at Jalashay Resort",
         caption: "Jal Vatika Duplex Exterior",
       },
@@ -140,7 +140,7 @@ export const hotels: HotelItem[] = [
         caption: "Arrival & Reception",
       },
     ],
-    image: "/images/hotels/jal-vatika.jpg",
+    image: "/images/hotels/jal_vatika.jpg",
     alt: "Exterior view of Jal Vatika duplex cottage at Jalashay Resort, Panshet",
     href: "/jal_vatika",
   },
@@ -175,8 +175,8 @@ export const hotels: HotelItem[] = [
     ],
     gallery: [
       {
-        src: "/images/hotels/jal-niwas.webp",
-        alt: "Interior vista of Jal Niwas family cottage at Jalashay Resort",
+        src: "/images/hotels/jal_niwas.jpg",
+        alt: "Exterior view of Jal Niwas family cottage at Jalashay Resort",
         caption: "Jal Niwas Family Cottage",
       },
       {
@@ -195,8 +195,8 @@ export const hotels: HotelItem[] = [
         caption: "Family Lawns & Grounds",
       },
     ],
-    image: "/images/hotels/jal-niwas.webp",
-    alt: "Interior vista of Jal Niwas family cottage at Jalashay Resort, Panshet",
+    image: "/images/hotels/jal_niwas.jpg",
+    alt: "Exterior view of Jal Niwas family cottage at Jalashay Resort, Panshet",
     href: "/jal_niwas",
   },
   {
@@ -230,7 +230,7 @@ export const hotels: HotelItem[] = [
     ],
     gallery: [
       {
-        src: "/images/hotels/jal-vihar.jpg",
+        src: "/images/hotels/jal_vihar.jpg",
         alt: "Exterior view of Jal Vihar suite cottage at Jalashay Resort",
         caption: "Jal Vihar Suite Exterior",
       },
@@ -250,7 +250,7 @@ export const hotels: HotelItem[] = [
         caption: "Open-Air Cinema & Bonfire",
       },
     ],
-    image: "/images/hotels/jal-vihar.jpg",
+    image: "/images/hotels/jal_vihar.jpg",
     alt: "Exterior view of Jal Vihar suite cottage at Jalashay Resort, Panshet",
     href: "/jal_vihar",
   },

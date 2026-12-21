@@ -59,6 +59,7 @@ const REVIEWS: ReviewItem[] = [
 
 export default function ReviewsSection() {
   const [offset, setOffset] = useState(0);
+  const [direction, setDirection] = useState(1);
 
   const orderedReviews = [
     REVIEWS[offset % REVIEWS.length],
@@ -67,11 +68,28 @@ export default function ReviewsSection() {
   ];
 
   const handlePrev = () => {
+    setDirection(-1);
     setOffset((prev) => (prev - 1 + REVIEWS.length) % REVIEWS.length);
   };
 
   const handleNext = () => {
+    setDirection(1);
     setOffset((prev) => (prev + 1) % REVIEWS.length);
+  };
+
+  const mobileCardVariants = {
+    enter: (dir: number) => ({
+      opacity: 0,
+      x: dir > 0 ? 48 : -48,
+    }),
+    center: {
+      opacity: 1,
+      x: 0,
+    },
+    exit: (dir: number) => ({
+      opacity: 0,
+      x: dir > 0 ? -48 : 48,
+    }),
   };
 
   return (
@@ -101,19 +119,32 @@ export default function ReviewsSection() {
           Are Saying
         </h2>
 
-        {/* Mobile: Single Visible Review Card with Smooth Slide Transition */}
+        {/* Mobile: Single Visible Review Card with Swipe & Smooth Slide Transition */}
         <div className="mt-10 md:hidden">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" custom={direction}>
             {(() => {
               const active = REVIEWS[offset % REVIEWS.length];
               return (
                 <motion.article
                   key={active.id}
-                  initial={{ opacity: 0, x: 24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -24 }}
-                  transition={{ duration: 0.35, ease: LUXURY_EASE }}
-                  className="flex flex-col rounded-2xl border border-[var(--color-border)] bg-white p-4 shadow-[0_14px_40px_rgba(36,36,33,0.05)]"
+                  custom={direction}
+                  variants={mobileCardVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: 0.32, ease: LUXURY_EASE }}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.25}
+                  dragDirectionLock
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -50 || info.velocity.x < -300) {
+                      handleNext();
+                    } else if (info.offset.x > 50 || info.velocity.x > 300) {
+                      handlePrev();
+                    }
+                  }}
+                  className="flex cursor-grab touch-pan-y select-none flex-col rounded-2xl border border-[var(--color-border)] bg-white p-4 shadow-[0_14px_40px_rgba(36,36,33,0.05)] active:cursor-grabbing"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[var(--color-sand)]">
                     <Image
@@ -121,7 +152,8 @@ export default function ReviewsSection() {
                       alt={active.alt}
                       fill
                       sizes="92vw"
-                      className="object-cover"
+                      draggable={false}
+                      className="pointer-events-none object-cover"
                     />
                   </div>
                   <div className="flex flex-col items-center px-2 pt-6 pb-3 text-center">

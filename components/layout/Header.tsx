@@ -74,12 +74,9 @@ export default function Header() {
             aria-label="Jalashay Resort Home"
           >
             <JalashayCrest
-              className="h-11 w-14 md:h-12 md:w-16 transition-opacity group-hover:opacity-80"
+              className="h-12 w-12 md:h-14 md:w-14 transition-opacity group-hover:opacity-80"
               stroke="#242421"
             />
-            <span className="-mt-0.5 text-[0.52rem] uppercase tracking-[0.34em] text-[var(--color-gold)]">
-              Resort
-            </span>
           </Link>
 
           {/* Center: Clean Direct Navigation Links (no hover dropdown) */}

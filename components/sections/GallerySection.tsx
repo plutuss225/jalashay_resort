@@ -3,12 +3,17 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading";
-import { galleryItems } from "@/data/experiences";
+import { galleryItems as defaultGalleryItems, type GalleryItem } from "@/data/experiences";
 import { LUXURY_EASE } from "@/lib/animations";
 
-export default function GallerySection() {
+interface GallerySectionProps {
+  items?: GalleryItem[];
+}
+
+export default function GallerySection({ items }: GallerySectionProps) {
+  const galleryItems = items && items.length > 0 ? items : defaultGalleryItems;
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   useEffect(() => {
@@ -36,7 +41,7 @@ export default function GallerySection() {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [activeIdx]);
+  }, [activeIdx, galleryItems.length]);
 
   const activeItem = activeIdx !== null ? galleryItems[activeIdx] : null;
 
@@ -66,7 +71,7 @@ export default function GallerySection() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                aria-label={`View larger photo: ${item.caption}`}
+                aria-label={`View ${item.type === "video" ? "video" : "larger photo"}: ${item.caption}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -77,17 +82,34 @@ export default function GallerySection() {
                 }}
                 className={`image-zoom-frame group relative overflow-hidden bg-[var(--color-sand)] text-left cursor-pointer ${spanClasses}`}
               >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  sizes={
-                    item.span === "large" || item.span === "wide"
-                      ? "(max-width: 1024px) 100vw, 50vw"
-                      : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  }
-                  className="object-cover"
-                />
+                {item.type === "video" ? (
+                  <>
+                    <video
+                      src={item.src}
+                      muted
+                      loop
+                      playsInline
+                      autoPlay
+                      preload="metadata"
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                    <span className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm">
+                      <Play className="h-4 w-4 fill-white ml-0.5" strokeWidth={1.5} />
+                    </span>
+                  </>
+                ) : (
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes={
+                      item.span === "large" || item.span === "wide"
+                        ? "(max-width: 1024px) 100vw, 50vw"
+                        : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    }
+                    className="object-cover"
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/62 via-black/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between p-5 text-white opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
                   <div>
@@ -165,13 +187,23 @@ export default function GallerySection() {
               className="relative w-full max-w-5xl"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
-                <Image
-                  src={activeItem.src}
-                  alt={activeItem.alt}
-                  fill
-                  sizes="92vw"
-                  className="object-contain"
-                />
+                {activeItem.type === "video" ? (
+                  <video
+                    src={activeItem.src}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="h-full w-full object-contain"
+                  />
+                ) : (
+                  <Image
+                    src={activeItem.src}
+                    alt={activeItem.alt}
+                    fill
+                    sizes="92vw"
+                    className="object-contain"
+                  />
+                )}
               </div>
               <div className="mt-4 flex items-center justify-between text-white">
                 <div>

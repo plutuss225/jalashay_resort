@@ -29,8 +29,8 @@ export const diningVenues: DiningVenue[] = [
     hours: "5:30 PM – 6:30 PM",
     description:
       "Gather during golden hour (5:00 – 6:15 PM sunset by the lake) for warm snacks and freshly brewed tea right before Mahadev aarti at 6:30 PM.",
-    image: "/images/pools/pool-infinity.jpg",
-    alt: "Sunset view overlooking calm waters during evening high tea at Jalashay Resort",
+    image: "/images/dining/high-tea.webp",
+    alt: "Freshly brewed tea served during evening high tea at Jalashay Resort",
   },
   {
     id: "buffet-dinner",
@@ -40,8 +40,8 @@ export const diningVenues: DiningVenue[] = [
     hours: "9:00 PM – 10:30 PM",
     description:
       "Enjoy a generous evening buffet featuring comforting regional and seasonal dishes. Please note: pets are welcome on property (₹500/pet) but not allowed in the dining area.",
-    image: "/images/hotels/hotel-resort.jpg",
-    alt: "Evening resort dining atmosphere at Jalashay Resort, Panshet",
+    image: "/images/dining/buffet-food.jpg",
+    alt: "Seasonal vegetarian and non-vegetarian buffet dinner at Jalashay Resort",
   },
   {
     id: "full-meal-plan",
