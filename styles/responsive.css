@@ -1,0 +1,64 @@
+/* Responsive refinements across desktop, laptop, tablet, and mobile */
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+  :root {
+    --header-height: 92px;
+  }
+}
+
+/* Laptop (1024px - 1439px) */
+@media (max-width: 1439px) and (min-width: 1024px) {
+  :root {
+    --header-height: 84px;
+  }
+}
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+  :root {
+    --header-height: 76px;
+  }
+
+  .editorial-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Mobile (320px - 767px) */
+@media (max-width: 767px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  .editorial-container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .section-space {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .btn-luxury {
+    padding: 0.85rem 1.65rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+  }
+
+  /* Prevent hover-only zoom artifacts on touch devices */
+  .image-zoom-frame:hover img,
+  .group:hover .image-zoom-frame img {
+    transform: none;
+  }
+}
+
+/* Very small mobile (320px - 374px) */
+@media (max-width: 374px) {
+  .editorial-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

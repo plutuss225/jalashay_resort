@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+:root {
+  --color-ivory: #F8F6F0;
+  --color-sand: #E9E2D5;
+  --color-sand-light: #F2EDE4;
+  --color-charcoal: #242421;
+  --color-charcoal-soft: #4A4943;
+  --color-muted: #76726A;
+  --color-gold: #A68A5B;
+  --color-gold-light: #C4AB7D;
+  --color-gold-dark: #876E44;
+  --color-white: #FFFFFF;
+  --color-border: rgba(36, 36, 33, 0.12);
+  --color-border-light: rgba(255, 255, 255, 0.22);
+
+  --background: var(--color-ivory);
+  --foreground: var(--color-charcoal);
+  --font-serif-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans-body: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --header-height: 88px;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ivory: var(--color-ivory);
+  --color-sand: var(--color-sand);
+  --color-charcoal: var(--color-charcoal);
+  --color-gold: var(--color-gold);
+  --font-sans: var(--font-sans-body);
+  --font-serif: var(--font-serif-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans-body);
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-serif-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-white);
+}
+
+/* Custom focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Editorial container */
+.editorial-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 4.5rem);
+  padding-right: clamp(1.25rem, 4vw, 4.5rem);
+}
+
+/* Section spacing */
+.section-space {
+  padding-top: clamp(4.5rem, 8vw, 8.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 8.5rem);
+}
+
+/* Eyebrow label */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.eyebrow-light {
+  color: var(--color-gold-light);
+}
+
+/* Luxury underline link */
+.luxury-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  cursor: pointer;
+}
+
+.luxury-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform 0.55s var(--ease-luxury);
+}
+
+.luxury-link:hover::after,
+.luxury-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Nav underline */
+.nav-underline {
+  position: relative;
+  padding-bottom: 3px;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s var(--ease-luxury);
+}
+
+.nav-underline:hover::after,
+.nav-underline:focus-visible::after,
+.nav-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Luxury solid button */
+.btn-luxury {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.95rem 2.1rem;
+  font-family: var(--font-sans-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  overflow: hidden;
+  border: 1px solid var(--color-gold);
+  background-color: var(--color-gold);
+  color: var(--color-white);
+  transition: color 0.45s var(--ease-luxury), background-color 0.45s var(--ease-luxury), border-color 0.45s var(--ease-luxury), transform 0.35s var(--ease-luxury);
+  cursor: pointer;
+}
+
+.btn-luxury:hover {
+  background-color: var(--color-charcoal);
+  border-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.btn-luxury-outline {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: var(--color-white);
+}
+
+.btn-luxury-outline:hover {
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-charcoal);
+}
+
+.btn-luxury-dark-outline {
+  background-color: transparent;
+  border: 1px solid rgba(36, 36, 33, 0.35);
+  color: var(--color-charcoal);
+}
+
+.btn-luxury-dark-outline:hover {
+  background-color: var(--color-charcoal);
+  border-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+/* Swiper custom styling */
+.swiper-button-disabled {
+  opacity: 0.32 !important;
+  cursor: not-allowed !important;
+}
+
+.editorial-swiper .swiper-pagination {
+  position: relative;
+  margin-top: 2rem;
+}
+
+.editorial-swiper .swiper-pagination-bullet {
+  width: 28px;
+  height: 2px;
+  border-radius: 0;
+  background: var(--color-charcoal);
+  opacity: 0.22;
+  transition: opacity 0.35s ease, width 0.35s var(--ease-luxury), background-color 0.35s ease;
+}
+
+.editorial-swiper .swiper-pagination-bullet-active {
+  width: 48px;
+  opacity: 1;
+  background: var(--color-gold);
+}
+
+/* Lightbox backdrop */
+.lightbox-backdrop {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Custom cursor hide on pointer devices when active */
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor {
+    cursor: none;
+  }
+}
