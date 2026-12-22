@@ -91,13 +91,15 @@ export function Experiences() {
                   <span className="w-2 h-2 rounded-full bg-[color:var(--gold)] shadow-[0_0_10px_var(--gold)]"></span>
                   Included
                 </h3>
-                <ul className="space-y-4 text-white/90 font-light text-sm">
+                <ul className="space-y-2.5 text-white/90 font-light text-sm">
                   <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Swimming pool</li>
                   <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Pool sundowner</li>
-                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Sunrise trek & trail</li>
-                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Indoor & outdoor games</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Sunrise trek &amp; trail</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Indoor &amp; outdoor games</li>
                   <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Karaoke nights</li>
-                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Play & drawing for kids</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Live music (Saturdays)</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Open-air cinema</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Play &amp; drawing for kids</li>
                 </ul>
               </div>
             </div>
@@ -141,8 +143,6 @@ export function Experiences() {
                   Rolling Out Soon
                 </h3>
                 <ul className="space-y-4 text-white/90 font-light text-sm">
-                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Live music</li>
-                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Open-air cinema</li>
                   <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Workshops</li>
                 </ul>
               </div>

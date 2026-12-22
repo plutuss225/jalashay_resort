@@ -29,15 +29,15 @@ const cardo = Cardo({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://jalashay.com'),
-  title: "Jalashay Resort — Serene Backwater Retreat",
+  title: "Jalashay Resort — Lake-Touch Resort in Panshet, Pune",
   description:
-    "Jalashay Resort — a tranquil backwater sanctuary of palm-fringed waters, heritage villas, ayurvedic wellness and coastal cuisine in Panshet, Maharashtra.",
-  keywords: ["Jalashay Resort", "Panshet Resort", "Pune Resort", "Backwater Retreat", "Heritage Villas", "Ayurvedic Wellness", "Nature Resort", "Maharashtra Resorts"],
+    "Jalashay Resort — a serene lake-touch resort in Panshet, Maharashtra featuring 23 lake-view cottages, seasonal veg & non-veg buffet dining, lakeside sunset decks, and lush wedding lawns.",
+  keywords: ["Jalashay Resort", "Panshet Resort", "Lake-Touch Resort Panshet", "Pune Weekend Getaway", "Panshet Lake View Cottages", "Destination Wedding Panshet", "Nature Resort Pune", "Maharashtra Resorts"],
   authors: [{ name: "Jalashay Resort" }],
   openGraph: {
-    title: "Jalashay Resort — Serene Backwater Retreat",
+    title: "Jalashay Resort — Lake-Touch Resort in Panshet, Pune",
     description:
-      "A tranquil backwater sanctuary of palm-fringed waters, heritage villas, ayurvedic wellness and coastal cuisine.",
+      "A serene lake-touch resort in Panshet, Maharashtra featuring 23 lake-view cottages, seasonal veg & non-veg buffet dining, and lakeside event lawns.",
     url: 'https://jalashay.com',
     siteName: 'Jalashay Resort',
     images: [
@@ -53,8 +53,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jalashay Resort — Serene Backwater Retreat",
-    description: "A tranquil backwater sanctuary of palm-fringed waters, heritage villas, ayurvedic wellness and coastal cuisine.",
+    title: "Jalashay Resort — Lake-Touch Resort in Panshet, Pune",
+    description: "A serene lake-touch resort in Panshet, Maharashtra featuring 23 lake-view cottages, seasonal veg & non-veg buffet dining, and lakeside event lawns.",
     images: ['/Jalashay_Logo.webp'],
   },
 };
@@ -65,7 +65,7 @@ const jsonLd = [
     "@type": ["Resort", "Hotel", "LocalBusiness"],
     name: "Jalashay Resort",
     image: "https://jalashay.com/Jalashay_Logo.webp",
-    description: "A tranquil backwater sanctuary of palm-fringed waters, heritage villas, ayurvedic wellness and coastal cuisine.",
+    description: "A serene lake-touch resort in Panshet, Maharashtra featuring 23 lake-view cottages, seasonal veg & non-veg buffet dining, lakeside sunset decks, and lush wedding lawns.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Near Panshet",
@@ -77,6 +77,7 @@ const jsonLd = [
     telephone: "+917378818818",
     email: "thejalashayresort@gmail.com",
     url: "https://jalashay.com",
+    hasMap: "https://www.google.com/maps/search/?api=1&query=Jalashay+Resort,+Near+Panshet,+Maharashtra+412107",
     priceRange: "₹₹₹"
   },
   {
@@ -133,7 +134,7 @@ const jsonLd = [
         name: "Where is Jalashay Resort located?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Jalashay Resort is located near Panshet, Pune, Maharashtra 412107, offering a serene backwater retreat."
+          text: "Jalashay Resort is a serene lake-touch resort located near Panshet, Pune, Maharashtra 412107, overlooking the Panshet backwaters."
         }
       },
       {
@@ -141,7 +142,7 @@ const jsonLd = [
         name: "What amenities are provided at the resort?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "We offer heritage villas, ayurvedic wellness treatments, coastal cuisine dining, lakeside sunset decks, and event spaces for weddings and celebrations."
+          text: "We offer 23 lake-view cottages, seasonal veg and non-veg buffet dining, a swimming pool, lakeside sunset decks, sunrise treks, indoor and outdoor games, open-air cinema, bonfire nights, and event spaces for weddings and celebrations."
         }
       },
       {

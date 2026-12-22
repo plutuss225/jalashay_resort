@@ -4,6 +4,7 @@ export { Intro } from "./intro";
 export { ParallaxBand } from "./parallax-band";
 export { Experiences } from "./experiences";
 export { Stays } from "./stays";
+export { DayPackage } from "./day-package";
 export { Dining } from "./dining";
 export { Amenities } from "./amenities";
 export { Gallery } from "./gallery";

@@ -5,8 +5,8 @@ import img3 from "@/assets/sliderImage/slider-5.webp";
 
 export function Dining() {
   const items = [
-    { t: "Backwater Cruise", sub: "Guided Boat Tour", d: "Explore the serene Suvarna river ecosystem" },
-    { t: "Historic Temples", sub: "Cultural Heritage", d: "Ancient architecture and local traditions" },
+    { t: "Backwater Cruise", sub: "Guided Boat Tour", d: "Explore the serene Panshet backwaters ecosystem" },
+    { t: "Lakeside Mahadev Temple", sub: "Evening Aarti · 6:30 PM", d: "A tranquil carved stone shrine overlooking the Panshet waters" },
     { t: "Nature Trails", sub: "Guided Hikes", d: "Discover local flora and hidden viewpoints" },
   ];
   return (
@@ -22,7 +22,7 @@ export function Dining() {
             </h2>
           </div>
           <p className="text-muted-foreground font-light leading-relaxed">
-            Jalashay is surrounded by rich cultural heritage and pristine natural landscapes. Embark on curated excursions to historic temples, navigate the serene backwaters, or hike through lush forest trails.
+            Jalashay is nestled amidst the serene Panshet backwaters and Sahyadri hills. Join our peaceful 6:30 PM Mahadev aarti by the water, navigate the calm backwaters, or hike through scenic forest trails.
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-6">

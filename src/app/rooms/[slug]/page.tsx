@@ -3,6 +3,7 @@ import { roomsData } from "@/lib/rooms";
 import Link from "next/link";
 import Image from "next/image";
 import { BookingButton } from "@/components/BookingButton";
+import { DayPackage } from "@/components/home/day-package";
 import {
   Bed,
   Wifi,
@@ -116,8 +117,11 @@ export default async function RoomPage({ params }: PageProps) {
             <div className="text-4xl font-semibold text-foreground mt-2">
               {data.price} <span className="text-xs font-light text-muted-foreground">+ Taxes</span>
             </div>
-            <p className="text-xs text-muted-foreground mt-4 mb-6 leading-relaxed">
+            <p className="text-xs text-muted-foreground mt-4 mb-4 leading-relaxed">
               {data.desc}
+            </p>
+            <p className="text-[11px] text-muted-foreground/90 mb-6 pb-4 border-b border-border/50 leading-relaxed">
+              50% advance to confirm · Balance at check-in. Check-in 2:00 PM · Check-out 11:00 AM.
             </p>
             <BookingButton
               category="Stay"
@@ -131,8 +135,8 @@ export default async function RoomPage({ params }: PageProps) {
         {/* Tariffs Section */}
         <section className="mt-20 pt-16 border-t border-border/60">
           <div className="mb-10">
-            <h4 className="font-display text-3xl text-foreground mb-3">Room Tariffs & Policies</h4>
-            <p className="text-xs text-muted-foreground uppercase tracking-widest font-medium">Per room, per night · 23 Rooms · Up to 110 Guests</p>
+            <h4 className="font-display text-3xl text-foreground mb-3">Room Tariffs &amp; Policies</h4>
+            <p className="text-xs text-muted-foreground uppercase tracking-widest font-medium">Per cottage, per night · 23 lake-view cottages</p>
           </div>
             
           <div className="mt-8">
@@ -140,40 +144,26 @@ export default async function RoomPage({ params }: PageProps) {
                 <table className="w-full text-left text-sm whitespace-nowrap">
                   <thead>
                     <tr className="border-b border-border/50 bg-secondary/50 text-muted-foreground">
-                      <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs">Room Type</th>
-                      <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs text-right">Weekday</th>
+                      <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs">Cottage</th>
+                      <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs">Occupancy</th>
+                      <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs text-right">Sun–Thu</th>
+                      <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs text-right">Friday</th>
                       <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs text-right">Saturday</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/30">
-                    {data.slug === 'couple-cottage' && (
-                      <tr className="hover:bg-secondary/30 transition-colors">
-                        <td className="py-5 px-6 text-foreground font-medium text-base">Couple Cottage <span className="text-xs text-muted-foreground font-normal ml-2 tracking-wider uppercase">8 Cottages</span></td>
-                        <td className="py-5 px-6 text-foreground text-right text-base">₹7,500</td>
-                        <td className="py-5 px-6 text-foreground text-right text-base">₹7,500</td>
-                      </tr>
-                    )}
-                    {data.slug === 'duplex' && (
-                      <tr className="hover:bg-secondary/30 transition-colors">
-                        <td className="py-5 px-6 text-foreground font-medium text-base">Duplex <span className="text-xs text-muted-foreground font-normal ml-2 tracking-wider uppercase">8 Rooms</span></td>
-                        <td className="py-5 px-6 text-foreground text-right text-base">₹8,500</td>
-                        <td className="py-5 px-6 text-foreground text-right text-base">₹10,000</td>
-                      </tr>
-                    )}
-                    {data.slug === 'family-room' && (
-                      <tr className="hover:bg-secondary/30 transition-colors">
-                        <td className="py-5 px-6 text-foreground font-medium text-base">Family Room <span className="text-xs text-muted-foreground font-normal ml-2 tracking-wider uppercase">3 Rooms</span></td>
-                        <td className="py-5 px-6 text-foreground text-right text-base">₹9,000</td>
-                        <td className="py-5 px-6 text-foreground text-right text-base">₹11,000</td>
-                      </tr>
-                    )}
-                    {data.slug === 'suite' && (
-                      <tr className="hover:bg-secondary/30 transition-colors">
-                        <td className="py-5 px-6 text-foreground font-medium text-base">Suite <span className="text-xs text-muted-foreground font-normal ml-2 tracking-wider uppercase">4 Suites</span></td>
-                        <td className="py-5 px-6 text-foreground text-right text-base">₹10,000</td>
-                        <td className="py-5 px-6 text-foreground text-right text-base">₹12,000</td>
-                      </tr>
-                    )}
+                    <tr className="hover:bg-secondary/30 transition-colors">
+                      <td className="py-5 px-6 text-foreground font-medium text-base">
+                        {data.name}
+                        <span className="text-xs text-muted-foreground font-normal ml-2 tracking-wider uppercase">
+                          {data.category}
+                        </span>
+                      </td>
+                      <td className="py-5 px-6 text-muted-foreground text-sm">{data.occupancy}</td>
+                      <td className="py-5 px-6 text-foreground text-right text-base">{data.sunThuPrice}</td>
+                      <td className="py-5 px-6 text-foreground text-right text-base">{data.fridayPrice}</td>
+                      <td className="py-5 px-6 text-foreground text-right text-base">{data.saturdayPrice}</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -194,15 +184,27 @@ export default async function RoomPage({ params }: PageProps) {
                 </div>
                 
                 <div className="bg-card p-6 rounded-2xl border border-border/50 shadow-sm">
-                  <h5 className="font-display text-xl text-[color:var(--gold)] mb-5">Important Notes</h5>
+                  <h5 className="font-display text-xl text-[color:var(--gold)] mb-5">Policies &amp; Important Notes</h5>
                   <ul className="space-y-3 text-muted-foreground leading-relaxed">
                     <li className="flex gap-3">
                       <div className="w-1.5 h-1.5 rounded-full bg-[color:var(--gold)] mt-2 shrink-0" />
-                      <span>Meal plan <strong className="text-foreground font-medium">₹1,300</strong> per guest / night, additional.</span>
+                      <span><strong className="text-foreground font-medium">Advance Payment:</strong> 50% to confirm reservation; remaining balance payable at check-in.</span>
                     </li>
                     <li className="flex gap-3">
                       <div className="w-1.5 h-1.5 rounded-full bg-[color:var(--gold)] mt-2 shrink-0" />
-                      <span>Children under 5 stay & dine free.</span>
+                      <span><strong className="text-foreground font-medium">Cancellation &amp; Refunds:</strong> No refunds. Bookings may be postponed up to 6 months with prior notice.</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-[color:var(--gold)] mt-2 shrink-0" />
+                      <span><strong className="text-foreground font-medium">Check-in / Check-out:</strong> Check-in at 2:00 PM (early check-in subject to availability) · Check-out at 11:00 AM.</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-[color:var(--gold)] mt-2 shrink-0" />
+                      <span><strong className="text-foreground font-medium">Pet Policy:</strong> Pets welcome at ₹500 / pet; not allowed in the dining area.</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-[color:var(--gold)] mt-2 shrink-0" />
+                      <span><strong className="text-foreground font-medium">Full Meal Plan (Lunch + High Tea + Dinner):</strong> ₹1,500 veg / ₹1,650 non-veg per guest (+ GST). Children under 5 stay &amp; dine free.</span>
                     </li>
                     <li className="flex gap-3">
                       <div className="w-1.5 h-1.5 rounded-full bg-[color:var(--gold)] mt-2 shrink-0" />
@@ -213,6 +215,9 @@ export default async function RoomPage({ params }: PageProps) {
             </div>
           </div>
         </section>
+
+        {/* Day Package Section */}
+        <DayPackage embedded />
 
         {/* Gallery Section */}
         {data.gallery && data.gallery.length > 0 && (
@@ -225,6 +230,7 @@ export default async function RoomPage({ params }: PageProps) {
                     src={img}
                     alt={`${data.name} detail gallery ${index + 1}`}
                     fill
+                    loading="lazy"
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />

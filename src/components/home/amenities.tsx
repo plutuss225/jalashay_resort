@@ -3,8 +3,8 @@
 export function Amenities() {
   const items = [
     {
-      t: "49 Curated Rooms",
-      d: "26 rooms reserved for weddings and 23 for FIT travellers seeking quiet luxury.",
+      t: "23 Lake-View Cottages",
+      d: "Hand-finished teak cottages overlooking the lake, crafted for quiet luxury and gatherings.",
     },
     {
       t: "Three Open-Air Lawns",
@@ -27,7 +27,7 @@ export function Amenities() {
       d: "Serene lake frontage today, with boating experiences arriving soon.",
     },
     { t: "Library Lounge", d: "Rare books, fireside reading, single-origin coffee." },
-    { t: "Chauffeur Service", d: "Vintage classic fleet on call for custom day trips." },
+    { t: "Pet-Friendly Stays", d: "Pets welcome at ₹500 / pet (not allowed in the dining area)." },
   ];
   return (
     <section className="py-28 px-6 lg:px-10 bg-secondary/40">

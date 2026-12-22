@@ -12,6 +12,7 @@ import {
 
 type BookingCategory =
   | "Stay"
+  | "Day Package"
   | "Tour Package"
   | "Event"
   | "Wedding"
@@ -252,6 +253,7 @@ Children: ${variables.children}`;
                     className="w-full bg-secondary/30 border border-border/60 rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[color:var(--gold)] transition"
                   >
                     <option value="Stay">Stay</option>
+                    <option value="Day Package">Day Package</option>
                     <option value="Tour Package">Tour Package</option>
                     <option value="Event">Event</option>
                     <option value="Wedding">Wedding</option>
@@ -324,6 +326,12 @@ Children: ${variables.children}`;
                       className="w-full bg-secondary/30 border border-border/60 rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[color:var(--gold)] transition"
                     />
                   </div>
+                </div>
+
+                <div className="rounded-xl bg-secondary/25 border border-border/50 px-3.5 py-2.5 text-[11px] text-muted-foreground space-y-1 leading-relaxed">
+                  <p><strong className="text-foreground/90 font-medium">Payment:</strong> 50% advance to confirm · Balance at check-in.</p>
+                  <p><strong className="text-foreground/90 font-medium">Cancellation:</strong> No refunds · Postpone up to 6 months with prior notice.</p>
+                  <p><strong className="text-foreground/90 font-medium">Timings &amp; Pets:</strong> Check-in 2:00 PM / Check-out 11:00 AM · Pets welcome (₹500/pet, excluding dining area).</p>
                 </div>
 
                 <button

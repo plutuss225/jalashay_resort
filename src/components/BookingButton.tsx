@@ -5,6 +5,7 @@ import { useBookingModal } from "@/context/BookingModalContext";
 
 type BookingCategory =
   | "Stay"
+  | "Day Package"
   | "Tour Package"
   | "Event"
   | "Wedding"

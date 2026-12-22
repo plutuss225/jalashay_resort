@@ -21,13 +21,19 @@ export default function PrivacyPage() {
           <p>
             We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. We use secure booking engines and payment gateways.
           </p>
-          <h2 className="font-display text-2xl text-foreground mt-8 mb-4">Payment & Cancellation Policies</h2>
+          <h2 className="font-display text-2xl text-foreground mt-8 mb-4">Booking, Payment &amp; Resort Policies</h2>
           <div className="space-y-4">
             <p>
-              <strong>Booking Confirmation:</strong> Full payment or a specified deposit is required at the time of booking to secure your reservation at Jalashay Resort.
+              <strong>Advance Payment &amp; Booking Confirmation:</strong> A 50% advance payment is required at the time of booking to confirm your reservation at Jalashay Resort. The remaining balance is payable at check-in.
             </p>
             <p>
-              <strong>Cancellations and Refunds:</strong> Cancellations made at least 7 days prior to the scheduled arrival date are eligible for a refund, subject to a nominal processing fee. Cancellations made within 7 days of arrival may incur a cancellation charge up to the full booking amount.
+              <strong>Cancellations, Refunds &amp; Postponement:</strong> All bookings are strictly non-refundable (no refunds). However, you may postpone your stay for up to 6 months from the original booking date with prior notice.
+            </p>
+            <p>
+              <strong>Check-in &amp; Check-out:</strong> Check-in is at 2:00 PM (early check-in is subject to availability) and check-out is at 11:00 AM.
+            </p>
+            <p>
+              <strong>Pet Policy:</strong> Pets are welcome at Jalashay Resort at ₹500 per pet. Pets are not permitted in the dining area.
             </p>
             <p>
               <strong>Payment Methods:</strong> We accept major credit cards, debit cards, and secure online payment methods. All transactions are encrypted and processed through our secure payment gateway partners.

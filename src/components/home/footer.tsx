@@ -20,8 +20,8 @@ export function Footer() {
               />
             </div>
             <p className="mt-6 max-w-md text-primary-foreground/70 font-light">
-              A serene lakeside escape on the eastern shore of Lake Suvarna. Two hours from the
-              city. A world away from it.
+              A serene lake-touch escape on the shores of the Panshet backwaters. ~1 hr from Pune
+              and ~3 hrs from Mumbai — a world away from the city.
             </p>
           </div>
           <div>
@@ -43,6 +43,16 @@ export function Footer() {
                   Near Panshet,<br /> Maharashtra 412107
                 </span>
               </a>
+              <div className="mt-3">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Jalashay+Resort,+Near+Panshet,+Maharashtra+412107"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs uppercase tracking-[0.18em] text-[color:var(--gold)] hover:underline inline-flex items-center gap-1"
+                >
+                  Open in Google Maps →
+                </a>
+              </div>
             </div>
           </div>
           <div>

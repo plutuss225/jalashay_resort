@@ -2,43 +2,43 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import room1 from "@/assets/roomImages/heritage-villa-interior-1.webp";
-import room2 from "@/assets/couple-cottage-images/couple-cottage-interior-2.jpg";
-import room3 from "@/assets/roomImages/JV_08056.jpg";
-import room4 from "@/assets/roomImages/heritage-villa-interior-3.webp";
+import room1 from "@/assets/cottages/jal-kunj.webp";
+import room2 from "@/assets/cottages/jal-niwas.webp";
+import room3 from "@/assets/cottages/jal-vatika.webp";
+import room4 from "@/assets/cottages/jal-vihar.webp";
 
 export function Stays() {
   const rooms = [
     {
-      name: "Couple Cottage",
-      price: "₹7,500",
-      desc: "Weekday Tariff for 2 adults",
+      name: "Jal Kunj",
+      category: "Couple Cottage",
+      price: "₹6,499",
+      desc: "Sun–Thu Tariff · 2 adults",
       img: room1,
-      tag: "8 Cottages",
       slug: "couple-cottage",
     },
     {
-      name: "Duplex",
+      name: "Jal Vatika",
+      category: "Duplex Cottage",
       price: "₹8,500",
-      desc: "Weekday Tariff for 2 adults",
+      desc: "Sun–Thu Tariff · 4 adults",
       img: room2,
-      tag: "8 Rooms",
       slug: "duplex",
     },
     {
-      name: "Family Room",
-      price: "₹9,000",
-      desc: "Weekday Tariff for 2 adults",
+      name: "Jal Niwas",
+      category: "Family Cottage",
+      price: "₹8,500",
+      desc: "Sun–Thu Tariff · Up to 4 adults",
       img: room3,
-      tag: "3 Rooms",
       slug: "family-room",
     },
     {
-      name: "Suite",
-      price: "₹10,000",
-      desc: "Weekday Tariff for 2 adults",
+      name: "Jal Vihar",
+      category: "Suite Cottage",
+      price: "₹9,000",
+      desc: "Sun–Thu Tariff · 2 adults",
       img: room4,
-      tag: "4 Suites",
       slug: "suite",
     },
   ];
@@ -51,11 +51,11 @@ export function Stays() {
             — Sanctuaries of rest
           </p>
           <h2 className="font-display text-5xl md:text-6xl mt-4 leading-tight">
-            Our Rooms & <em>Suites</em>
+            Our Lake-View <em>Cottages</em>
           </h2>
           <p className="mt-6 text-muted-foreground font-light leading-relaxed">
-            With 49 elegantly appointed rooms overall (26 dedicated to weddings and 23 for FIT
-            travellers), combine hand-finished teak, panoramic lake views, and premium amenities.
+            Featuring 23 lake-view cottages that combine hand-finished teak, panoramic water views,
+            and premium amenities.
           </p>
         </div>
 
@@ -79,14 +79,14 @@ export function Stays() {
                     Know More
                   </span>
                 </div>
-                <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-sm text-white/95 text-[10px] uppercase tracking-[0.15em] px-3 py-1 rounded-full font-medium">
-                  {room.tag}
-                </div>
               </Link>
 
               {/* Room Details */}
               <div className="p-6 flex-grow flex flex-col justify-between">
                 <div>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[color:var(--gold)] font-medium mb-1">
+                    {room.category}
+                  </p>
                   <Link href={`/rooms/${room.slug}`} prefetch={false}>
                     <h3 className="font-display text-2xl text-foreground group-hover:text-[color:var(--gold)] transition-colors">
                       {room.name}
@@ -112,6 +112,42 @@ export function Stays() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Resort Booking & Policy Highlights */}
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-muted-foreground">
+          <div className="rounded-xl bg-card/70 border border-border/50 px-5 py-4">
+            <p className="uppercase tracking-[0.2em] text-[10px] text-[color:var(--gold)] font-medium mb-1">
+              Check-in &amp; Check-out
+            </p>
+            <p className="text-foreground/90 font-light">
+              Check-in 2:00 PM (early check-in subject to availability) · Check-out 11:00 AM
+            </p>
+          </div>
+          <div className="rounded-xl bg-card/70 border border-border/50 px-5 py-4">
+            <p className="uppercase tracking-[0.2em] text-[10px] text-[color:var(--gold)] font-medium mb-1">
+              Advance Payment
+            </p>
+            <p className="text-foreground/90 font-light">
+              50% advance to confirm booking · Remaining balance payable at check-in
+            </p>
+          </div>
+          <div className="rounded-xl bg-card/70 border border-border/50 px-5 py-4">
+            <p className="uppercase tracking-[0.2em] text-[10px] text-[color:var(--gold)] font-medium mb-1">
+              Cancellation &amp; Refunds
+            </p>
+            <p className="text-foreground/90 font-light">
+              No refunds · Bookings may be postponed up to 6 months with prior notice
+            </p>
+          </div>
+          <div className="rounded-xl bg-card/70 border border-border/50 px-5 py-4">
+            <p className="uppercase tracking-[0.2em] text-[10px] text-[color:var(--gold)] font-medium mb-1">
+              Pet Policy
+            </p>
+            <p className="text-foreground/90 font-light">
+              Pets welcome at ₹500 / pet · Not allowed in the dining area
+            </p>
+          </div>
         </div>
       </div>
     </section>
