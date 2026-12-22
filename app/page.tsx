@@ -1,7 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
-import EstateVideoSection from "@/components/sections/EstateVideoSection";
 import Introduction from "@/components/sections/Introduction";
 import ResortHighlights from "@/components/sections/ResortHighlights";
 import HotelsSection from "@/components/sections/HotelsSection";
@@ -28,14 +27,14 @@ export default function Home() {
       <Header />
       <main className="relative z-0">
         <Hero />
-        <div className="relative z-[2]">
-          <EstateVideoSection />
-        </div>
-        <OverlapSection zIndex={3}>
+        <OverlapSection zIndex={2}>
           <Introduction />
         </OverlapSection>
-        <OverlapSection zIndex={4}>
+        <OverlapSection zIndex={3}>
           <ResortHighlights />
+        </OverlapSection>
+        <OverlapSection zIndex={4}>
+          <GallerySection items={galleryMedia} />
         </OverlapSection>
         <OverlapSection zIndex={5}>
           <HotelsSection />
@@ -56,13 +55,10 @@ export default function Home() {
           <OffersSection />
         </OverlapSection>
         <OverlapSection zIndex={11}>
-          <GallerySection items={galleryMedia} />
-        </OverlapSection>
-        <OverlapSection zIndex={12}>
           <ReviewsSection />
         </OverlapSection>
       </main>
-      <div className="relative z-[13]">
+      <div className="relative z-[12]">
         <Footer />
       </div>
       <BackToTop />

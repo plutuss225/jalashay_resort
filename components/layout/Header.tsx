@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu } from "lucide-react";
@@ -17,25 +17,37 @@ export default function Header() {
   const { openBooking } = useBooking();
   const isHome = pathname === "/";
 
-  const [scrolled, setScrolled] = useState(false);
+  const [scrollState, setScrollState] = useState<"idle" | "down" | "up">("idle");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const lastScrollYRef = useRef(0);
 
   useEffect(() => {
-    if (!isHome) return;
+    lastScrollYRef.current = window.scrollY;
+
     const handleScroll = () => {
-      const intro = document.getElementById("introduction");
-      if (intro) {
-        setScrolled(intro.getBoundingClientRect().top <= 140);
+      const currentY = Math.max(window.scrollY, 0);
+      const prevY = lastScrollYRef.current;
+      const delta = currentY - prevY;
+
+      if (Math.abs(delta) < 4) return;
+
+      if (currentY <= 80) {
+        setScrollState("idle");
+      } else if (delta > 0) {
+        setScrollState("down");
       } else {
-        setScrolled(window.scrollY > window.innerHeight * 2);
+        setScrollState("up");
       }
+
+      lastScrollYRef.current = currentY;
     };
-    handleScroll();
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isHome]);
 
-  const isVisible = !isHome || scrolled;
+  const isVisible =
+    mobileOpen || (isHome ? scrollState === "up" : scrollState !== "down");
 
   const handleLinkClick = (href: string) => {
     if (href.startsWith("/")) {

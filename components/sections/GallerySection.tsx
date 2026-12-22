@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading";
 import { galleryItems as defaultGalleryItems, type GalleryItem } from "@/data/experiences";
 import { LUXURY_EASE } from "@/lib/animations";
@@ -13,8 +14,81 @@ interface GallerySectionProps {
   items?: GalleryItem[];
 }
 
+function MarqueeRow({
+  items,
+  direction,
+  onSelect,
+}: {
+  items: Array<{ item: GalleryItem; index: number }>;
+  direction: "left" | "right";
+  onSelect: (index: number) => void;
+}) {
+  const repeated = [...items, ...items];
+
+  return (
+    <div className="marquee-track w-full overflow-hidden">
+      <div
+        className={`flex w-max ${
+          direction === "left" ? "animate-marquee-left" : "animate-marquee-right"
+        }`}
+      >
+        {repeated.map(({ item, index }, copyIdx) => {
+          const isDuplicate = copyIdx >= items.length;
+          return (
+            <button
+              key={`${item.id}-${copyIdx}`}
+              type="button"
+              onClick={() => onSelect(index)}
+              aria-hidden={isDuplicate}
+              tabIndex={isDuplicate ? -1 : 0}
+              aria-label={`View larger photo: ${item.caption}`}
+              className="image-zoom-frame group relative mr-3 md:mr-4 h-[210px] w-[210px] sm:h-[250px] sm:w-[250px] lg:h-[285px] lg:w-[285px] shrink-0 overflow-hidden bg-[var(--color-sand)] text-left cursor-pointer"
+            >
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 640px) 210px, (max-width: 1024px) 250px, 285px"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between p-4 text-white opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                <div className="min-w-0 pr-2">
+                  <span className="block text-[0.58rem] uppercase tracking-[0.22em] text-[var(--color-gold-light)]">
+                    {item.category}
+                  </span>
+                  <span className="block truncate font-display text-base">
+                    {item.caption}
+                  </span>
+                </div>
+                <Expand className="h-4 w-4 shrink-0 text-white/85" strokeWidth={1.5} />
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function GallerySection({ items }: GallerySectionProps) {
-  const galleryItems = items && items.length > 0 ? items : defaultGalleryItems;
+  const imageItems = useMemo(() => {
+    const source = items && items.length > 0 ? items : defaultGalleryItems;
+    const onlyImages = source.filter((item) => item.type !== "video");
+    return onlyImages.length > 0 ? onlyImages : defaultGalleryItems;
+  }, [items]);
+
+  const { topRow, bottomRow } = useMemo(() => {
+    const indexed = imageItems.map((item, index) => ({ item, index }));
+    const mid = Math.ceil(indexed.length / 2);
+    const first = indexed.slice(0, mid);
+    const second = indexed.slice(mid);
+    return {
+      topRow: first,
+      bottomRow: second.length > 0 ? second : first,
+    };
+  }, [imageItems]);
+
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   useEffect(() => {
@@ -25,14 +99,14 @@ export default function GallerySection({ items }: GallerySectionProps) {
       if (e.key === "Escape") setActiveIdx(null);
       if (e.key === "ArrowRight") {
         setActiveIdx((prev) =>
-          prev === null ? null : (prev + 1) % galleryItems.length
+          prev === null ? null : (prev + 1) % imageItems.length
         );
       }
       if (e.key === "ArrowLeft") {
         setActiveIdx((prev) =>
           prev === null
             ? null
-            : (prev - 1 + galleryItems.length) % galleryItems.length
+            : (prev - 1 + imageItems.length) % imageItems.length
         );
       }
     };
@@ -42,91 +116,35 @@ export default function GallerySection({ items }: GallerySectionProps) {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [activeIdx, galleryItems.length]);
+  }, [activeIdx, imageItems.length]);
 
-  const activeItem = activeIdx !== null ? galleryItems[activeIdx] : null;
+  const activeItem = activeIdx !== null ? imageItems[activeIdx] : null;
 
   return (
-    <section id="gallery" className="section-space bg-[var(--color-ivory)]">
+    <section
+      id="gallery"
+      className="section-space bg-[var(--color-sand-light)] overflow-hidden"
+    >
       <div className="editorial-container">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading
-            eyebrow="Visual Journal"
-            title="Moments Across the Estate"
-            description="A curated glimpse into the golden light, coastal architecture, and unhurried serenity that define Jalashay Resort."
-          />
-        </div>
+        <SectionHeading
+          eyebrow="Visual Journal"
+          title="Moments Across the Estate"
+          description="A curated glimpse into the golden light, lakeside architecture, and unhurried serenity that define Jalashay Resort."
+        />
+      </div>
 
-        {/* Asymmetric Editorial Grid */}
-        <div className="mt-12 md:mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {galleryItems.map((item, idx) => {
-            const spanClasses =
-              item.span === "large"
-                ? "sm:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[280px] sm:min-h-[380px] lg:min-h-[500px]"
-                : item.span === "wide"
-                ? "sm:col-span-2 lg:col-span-2 aspect-[16/9]"
-                : "aspect-[4/3] lg:aspect-auto lg:min-h-[240px]";
+      {/* Two-row auto-scrolling full-bleed photo marquee */}
+      <div className="mt-10 md:mt-12 flex flex-col gap-3 md:gap-4">
+        <MarqueeRow items={topRow} direction="left" onSelect={setActiveIdx} />
+        <MarqueeRow items={bottomRow} direction="right" onSelect={setActiveIdx} />
+      </div>
 
-            return (
-              <motion.button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveIdx(idx)}
-                aria-label={`View ${item.type === "video" ? "video" : "larger photo"}: ${item.caption}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.8,
-                  delay: (idx % 3) * 0.08,
-                  ease: LUXURY_EASE,
-                }}
-                className={`image-zoom-frame group relative overflow-hidden bg-[var(--color-sand)] text-left cursor-pointer ${spanClasses}`}
-              >
-                {item.type === "video" ? (
-                  <>
-                    <video
-                      src={item.src}
-                      muted
-                      loop
-                      playsInline
-                      autoPlay
-                      preload="metadata"
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
-                    <span className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm">
-                      <Play className="h-4 w-4 fill-white ml-0.5" strokeWidth={1.5} />
-                    </span>
-                  </>
-                ) : (
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    sizes={
-                      item.span === "large" || item.span === "wide"
-                        ? "(max-width: 1024px) 100vw, 50vw"
-                        : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    }
-                    className="object-cover"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/62 via-black/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between p-5 text-white opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
-                  <div>
-                    <span className="block text-[0.6rem] uppercase tracking-[0.24em] text-[var(--color-gold-light)]">
-                      {item.category}
-                    </span>
-                    <span className="block font-display text-lg">
-                      {item.caption}
-                    </span>
-                  </div>
-                  <Expand className="h-4 w-4 shrink-0 text-white/85" strokeWidth={1.5} />
-                </div>
-              </motion.button>
-            );
-          })}
-        </div>
+      {/* Explore full photo & video gallery CTA */}
+      <div className="editorial-container mt-10 md:mt-12 flex justify-center">
+        <Link href="/gallery" className="btn-luxury">
+          <span>Explore Gallery</span>
+          <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+        </Link>
       </div>
 
       {/* Lightbox Modal rendered in a portal so it escapes sticky section stacking contexts */}
@@ -159,7 +177,7 @@ export default function GallerySection({ items }: GallerySectionProps) {
                   onClick={(e) => {
                     e.stopPropagation();
                     setActiveIdx(
-                      (activeIdx - 1 + galleryItems.length) % galleryItems.length
+                      (activeIdx - 1 + imageItems.length) % imageItems.length
                     );
                   }}
                   aria-label="Previous image"
@@ -172,7 +190,7 @@ export default function GallerySection({ items }: GallerySectionProps) {
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setActiveIdx((activeIdx + 1) % galleryItems.length);
+                    setActiveIdx((activeIdx + 1) % imageItems.length);
                   }}
                   aria-label="Next image"
                   className="absolute right-4 md:right-8 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[var(--color-gold-light)] hover:text-[var(--color-gold-light)] cursor-pointer"
@@ -190,23 +208,13 @@ export default function GallerySection({ items }: GallerySectionProps) {
                   className="relative w-full max-w-5xl"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
-                    {activeItem.type === "video" ? (
-                      <video
-                        src={activeItem.src}
-                        controls
-                        autoPlay
-                        playsInline
-                        className="h-full w-full object-contain"
-                      />
-                    ) : (
-                      <Image
-                        src={activeItem.src}
-                        alt={activeItem.alt}
-                        fill
-                        sizes="92vw"
-                        className="object-contain"
-                      />
-                    )}
+                    <Image
+                      src={activeItem.src}
+                      alt={activeItem.alt}
+                      fill
+                      sizes="92vw"
+                      className="object-contain"
+                    />
                   </div>
                   <div className="mt-4 flex items-center justify-between text-white">
                     <div>
@@ -216,7 +224,7 @@ export default function GallerySection({ items }: GallerySectionProps) {
                       <p className="font-display text-xl">{activeItem.caption}</p>
                     </div>
                     <span className="text-xs text-white/55 tabular-nums">
-                      {activeIdx + 1} / {galleryItems.length}
+                      {activeIdx + 1} / {imageItems.length}
                     </span>
                   </div>
                 </motion.div>

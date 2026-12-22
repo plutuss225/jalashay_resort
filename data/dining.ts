@@ -51,7 +51,7 @@ export const diningVenues: DiningVenue[] = [
     hours: "Per Guest / Night",
     description:
       "Upgrade your stay with our complete dining plan covering lunch, evening high tea, and dinner buffet. Individual lunch or dinner add-on is ₹750/guest.",
-    image: "/images/hero/spa-pavilion.jpg",
+    image: "/images/dining/full_meal.jpg",
     alt: "Tranquil waterside dining pavilion at Jalashay Resort, Panshet",
   },
 ];

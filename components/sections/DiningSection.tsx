@@ -3,7 +3,7 @@
 import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import { ArrowRight, ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading";
@@ -25,41 +25,20 @@ export default function DiningSection() {
       className="section-space bg-[var(--color-ivory)] overflow-hidden"
     >
       <div className="editorial-container">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading
-            eyebrow="Seasonal Buffet Dining"
-            title="Dining & Meal Plans"
-            description="Stay + Breakfast (8:30 – 10:00 AM) is included with every cottage. Upgrade to our Full Meal Plan (Lunch + High Tea + Dinner) at ₹1,500 veg / ₹1,650 non-veg per guest (+ GST)."
-          />
-
-          <div className="hidden items-center gap-3 md:flex md:self-auto">
-            <button
-              type="button"
-              onClick={() => swiperRef.current?.slidePrev()}
-              aria-label="Previous dining venue"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-charcoal)] transition-all hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-white cursor-pointer"
-            >
-              <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
-            </button>
-            <button
-              type="button"
-              onClick={() => swiperRef.current?.slideNext()}
-              aria-label="Next dining venue"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-charcoal)] transition-all hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-white cursor-pointer"
-            >
-              <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
-            </button>
-          </div>
-        </div>
+        <SectionHeading
+          eyebrow="Seasonal Buffet Dining"
+          title="Dining & Meal Plans"
+          description="Stay + Breakfast (8:30 – 10:00 AM) is included with every cottage. Upgrade to our Full Meal Plan (Lunch + High Tea + Dinner) at ₹1,500 veg / ₹1,650 non-veg per guest (+ GST)."
+        />
 
         <div className="relative mt-10 md:mt-14">
           {isClient && (
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex aspect-[4/3] w-full items-center justify-between px-2.5 md:hidden">
+            <>
               <button
                 type="button"
                 onClick={() => swiperRef.current?.slidePrev()}
                 aria-label="Previous dining venue"
-                className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/90 text-[var(--color-charcoal)] shadow-md backdrop-blur-sm transition-all active:scale-95 hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-white cursor-pointer"
+                className="absolute left-2 md:-left-5 top-[34%] -translate-y-1/2 z-10 flex h-10 w-10 md:h-11 md:w-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/90 text-[var(--color-charcoal)] shadow-md backdrop-blur-sm transition-all active:scale-95 hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-white cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" strokeWidth={1.6} />
               </button>
@@ -67,20 +46,26 @@ export default function DiningSection() {
                 type="button"
                 onClick={() => swiperRef.current?.slideNext()}
                 aria-label="Next dining venue"
-                className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/90 text-[var(--color-charcoal)] shadow-md backdrop-blur-sm transition-all active:scale-95 hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-white cursor-pointer"
+                className="absolute right-2 md:-right-5 top-[34%] -translate-y-1/2 z-10 flex h-10 w-10 md:h-11 md:w-11 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/90 text-[var(--color-charcoal)] shadow-md backdrop-blur-sm transition-all active:scale-95 hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-white cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" strokeWidth={1.6} />
               </button>
-            </div>
+            </>
           )}
           {isClient ? (
             <Swiper
-              modules={[Navigation, Pagination]}
+              modules={[Autoplay, Navigation, Pagination]}
               onSwiper={(swiper) => {
                 swiperRef.current = swiper;
               }}
               spaceBetween={20}
               slidesPerView={1}
+              rewind
+              autoplay={{
+                delay: 3200,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
               pagination={{ clickable: true }}
               breakpoints={{
                 640: { slidesPerView: 1.5, spaceBetween: 24 },

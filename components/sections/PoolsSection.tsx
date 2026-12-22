@@ -16,7 +16,7 @@ const beyondItems = [
   {
     id: "historic-temples",
     eyebrow: "Cultural Heritage",
-    title: "Historic Temples",
+    title: "Mahadeva Temple",
     description: "Ancient architecture and local traditions",
     image: "/images/hero/IMG_0439.jpg",
     alt: "Lakeside stone temple overlooking the water at Jalashay Resort, Panshet",

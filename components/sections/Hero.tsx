@@ -48,7 +48,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.95, ease: LUXURY_EASE }}
           className="mt-1 text-[0.65rem] uppercase tracking-[0.42em] text-white"
         >
-          Coastal Resort
+          Jalashay Resort
         </motion.span>
       </div>
 
@@ -153,7 +153,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.1, duration: 0.8 }}
-          onClick={() => smoothScrollTo("estate-view")}
+          onClick={() => smoothScrollTo("introduction")}
           aria-label="Explore resort story"
           className="mx-auto mt-6 inline-flex flex-col items-center gap-1.5 text-white/90 hover:text-white transition-colors cursor-pointer"
         >
@@ -169,7 +169,7 @@ export default function Hero() {
       {/* Bottom vertical dotted scroll cue */}
       <button
         type="button"
-        onClick={() => smoothScrollTo("estate-view")}
+        onClick={() => smoothScrollTo("introduction")}
         aria-label="Scroll down"
         className="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center cursor-pointer"
       >

@@ -38,14 +38,30 @@ export function getGalleryMedia(): GalleryItem[] {
     .filter((name) => {
       const ext = path.extname(name).toLowerCase();
       return IMAGE_EXTENSIONS.has(ext) || VIDEO_EXTENSIONS.has(ext);
+    });
+
+  // Prefer web-compatible .mp4/.webm over .mov when both exist for the same stem
+  const mp4Stems = new Set(
+    entries
+      .filter((name) => path.extname(name).toLowerCase() === ".mp4")
+      .map((name) => path.parse(name).name.toLowerCase())
+  );
+
+  const dedupedEntries = entries
+    .filter((name) => {
+      const parsed = path.parse(name);
+      if (parsed.ext.toLowerCase() === ".mov" && mp4Stems.has(parsed.name.toLowerCase())) {
+        return false;
+      }
+      return true;
     })
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
 
-  if (entries.length === 0) {
+  if (dedupedEntries.length === 0) {
     return fallbackGalleryItems;
   }
 
-  return entries.map((fileName, idx) => {
+  return dedupedEntries.map((fileName, idx) => {
     const ext = path.extname(fileName).toLowerCase();
     const isVideo = VIDEO_EXTENSIONS.has(ext);
     const caption = formatCaption(fileName, isVideo);

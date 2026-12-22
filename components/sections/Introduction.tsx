@@ -1,15 +1,24 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading";
 import AnimatedText from "@/components/common/AnimatedText";
-import RevealImage from "@/components/common/RevealImage";
 import { useScrollParallax } from "@/hooks/useScrollAnimation";
 import { smoothScrollTo } from "@/lib/utils";
 
 export default function Introduction() {
   const parallaxRef = useScrollParallax<HTMLDivElement>({ y: 42 });
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.play().catch(() => {});
+  }, []);
 
   return (
     <section
@@ -52,14 +61,21 @@ export default function Introduction() {
             </AnimatedText>
           </div>
 
-          {/* Asymmetric Image Composition */}
+          {/* Asymmetric Video + Image Composition */}
           <div className="relative lg:col-span-7">
-            <RevealImage
-              src="/images/hero/IMG_0450.JPG"
-              alt="Peaceful courtyard and lawns at Jalashay Resort, Panshet backwaters"
-              aspectClass="aspect-[4/3] lg:aspect-[16/11]"
-              sizes="(max-width: 1024px) 100vw, 58vw"
-            />
+            <div className="relative aspect-[4/3] lg:aspect-[16/11] w-full overflow-hidden bg-[var(--color-sand)]">
+              <video
+                ref={videoRef}
+                src="/images/hotels/jalashay-resort-lakeside-breeze.webm"
+                
+                muted
+                loop
+                playsInline
+                autoPlay
+                preload="auto"
+                className="h-full w-full object-cover"
+              />
+            </div>
 
             {/* Floating secondary vignette with GSAP scroll parallax */}
             <div
@@ -71,6 +87,7 @@ export default function Introduction() {
                   src="/images/hero/IMG_0049.JPG"
                   alt="Calm water horizon along Panshet backwaters"
                   fill
+                  unoptimized
                   sizes="(max-width: 768px) 100vw, 24vw"
                   className="object-cover"
                 />
