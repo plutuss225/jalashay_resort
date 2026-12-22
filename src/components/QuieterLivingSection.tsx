@@ -418,12 +418,12 @@ export function QuieterLivingSection({ onOpenCommission }: QuieterLivingProps) {
               className="card-from-left pointer-events-auto absolute top-[110px] sm:top-[125px] lg:top-[120px] left-2 lg:left-4 xl:left-6 w-[125px] sm:w-[200px] lg:w-[290px] xl:w-[320px] aspect-[4/3] block will-change-transform z-10"
             >
               <div
-                onClick={() => setSelectedImage("/images/og/WhatsApp Image 2026-12-21 at 20.05.24.jpeg")}
+                onClick={() => setSelectedImage("/images/og/WhatsApp Image 2026-12-21 at 20.07.04.jpeg")}
                 className="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl border border-black/10 cursor-pointer transform -rotate-2 hover:rotate-0 transition-transform duration-500 group bg-neutral-900"
               >
                 <Image
-                  src="/images/og/WhatsApp Image 2026-12-21 at 20.05.24.jpeg"
-                  alt="Garden Studio & Pavilion Lawn"
+                  src="/images/og/WhatsApp Image 2026-12-21 at 20.07.04.jpeg"
+                  alt="Mango Canopy Cottage & Garden Greenery"
                   fill
                   sizes="(max-width: 1024px) 260px, 320px"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"

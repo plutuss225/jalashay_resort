@@ -32,8 +32,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="antialiased scroll-smooth">
-      <body className="min-h-screen bg-[#f4f2ee] text-[#141715] selection:bg-neutral-900 selection:text-white font-sans">
+    <html lang="en" className="antialiased scroll-smooth" suppressHydrationWarning>
+      <body
+        className="min-h-screen bg-[#f4f2ee] text-[#141715] selection:bg-neutral-900 selection:text-white font-sans"
+        suppressHydrationWarning
+      >
         <Navbar />
         {children}
         <ResortFooter />

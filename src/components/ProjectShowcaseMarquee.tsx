@@ -46,7 +46,7 @@ export const PROJECTS_DATA: ProjectShowcaseData[] = [
         description:
           "Paddle through calm, misty coves at golden hour with guided lakeside trails surrounded by forested hills and birdsong.",
         tags: "GUIDED KAYAKING · SUNSET CRUISE · LAKEFRONT",
-        image: "/images/og/WhatsApp Image 2026-12-21 at 20.05.24.jpeg",
+        image: "/images/resort/experiences-dining.webp",
       },
       {
         category: "BONFIRE & STARGAZING",
