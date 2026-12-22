@@ -80,7 +80,7 @@ export const offers: OfferItem[] = [
     description:
       "Experience Panshet backwaters for the day — includes breakfast, lunch, high tea, access to the lakeside pool, cycles, and indoor/outdoor games.",
     privilege: "Add-ons: Dinner ₹750/guest · Room (up to 6 hrs) ₹5,000",
-    image: "/images/pools/pool-infinity.jpg",
+    image: "/images/pools/IMG_0017.JPG",
     alt: "Lakeside pool view for day package guests at Jalashay Resort, Panshet",
   },
   {
@@ -91,7 +91,7 @@ export const offers: OfferItem[] = [
     description:
       "Pair your Stay + Breakfast cottage booking with Lunch, Evening High Tea (5:30 – 6:30 PM), and seasonal Buffet Dinner (9:00 – 10:30 PM).",
     privilege: "Includes morning breakfast (8:30 – 10:00 AM) with room stay",
-    image: "/images/hotels/hotel-resort.jpg",
+    image: "/images/pools/IMG_0124.JPG",
     alt: "Resort dining and garden setting at Jalashay Resort, Panshet",
   },
   {
@@ -102,7 +102,7 @@ export const offers: OfferItem[] = [
     description:
       "Confirm your dates with 50% advance payment and settle the balance at check-in (2:00 PM; check-out 11:00 AM). Pets welcome at ₹500/pet (not allowed in dining area).",
     privilege: "No refunds · Postpone up to 6 months with prior notice",
-    image: "/images/hero/estate-lagoon.jpg",
+    image: "/images/pools/IMG_0143.JPG",
     alt: "Serene water and mountain backdrop near Jalashay Resort, Panshet",
   },
 ];

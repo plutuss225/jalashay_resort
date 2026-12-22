@@ -18,7 +18,7 @@ const beyondItems = [
     eyebrow: "Cultural Heritage",
     title: "Historic Temples",
     description: "Ancient architecture and local traditions",
-    image: "/images/hotels/jal-vihar.jpg",
+    image: "/images/hero/IMG_0439.jpg",
     alt: "Lakeside stone temple overlooking the water at Jalashay Resort, Panshet",
   },
   {
