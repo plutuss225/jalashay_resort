@@ -3,6 +3,7 @@ import {
   Intro,
   ParallaxBand,
   Stays,
+  DayPackage,
   Experiences,
   Itinerary,
   Dining,
@@ -26,7 +27,7 @@ export default function Page() {
       />
       <Stays />
       <Experiences />
-      <Itinerary />
+      {/* <Itinerary /> */}
       <Dining />
       {/* <Amenities /> */}
       <Gallery />

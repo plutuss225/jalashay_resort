@@ -1,50 +1,37 @@
-import room1 from "@/assets/roomImages/heritage-villa-interior-1.webp";
-import room2 from "@/assets/couple-cottage-images/couple-cottage-interior-2.jpg";
-import room3 from "@/assets/roomImages/JV_08056.jpg";
-import room4 from "@/assets/roomImages/heritage-villa-interior-4.webp";
-import room5 from "@/assets/roomImages/heritage-villa-interior-5.webp";
-import room6 from "@/assets/roomImages/JV_07938.jpg";
-import room7 from "@/assets/roomImages/JV_07939.jpg";
-import room8 from "@/assets/roomImages/JV_07995.jpg";
-import room9 from "@/assets/roomImages/JV_08023.jpg";
-import room10 from "@/assets/roomImages/JV_08050.jpg";
-import room11 from "@/assets/roomImages/JV_08059.jpg";
-import room12 from "@/assets/roomImages/heritage-villa-interior-2.webp";
-import room13 from "@/assets/roomImages/heritage-villa-interior-3.webp";
-
-// Couple Cottage specific images
-import cc1 from "@/assets/couple-cottage-images/couple-cottage-interior-1.jpg";
-import cc2 from "@/assets/couple-cottage-images/couple-cottage-interior-2.jpg";
-import cc3 from "@/assets/couple-cottage-images/couple-cottage-interior-4.jpg";
-import cc4 from "@/assets/couple-cottage-images/couple-cottage-interior-5.jpg";
-
-const sharedGallery = [room6, room7, room8, room9, room10, room11, room12, room13, room5];
-
 export interface RoomData {
   slug: string;
   name: string;
+  category: string;
   price: string;
+  sunThuPrice: string;
+  fridayPrice: string;
+  saturdayPrice: string;
   desc: string;
   tag: string;
-  mainImage: any;
+  mainImage: string;
   longDesc: string;
   size: string;
   occupancy: string;
   amenities: string[];
-  gallery: any[];
+  gallery: string[];
 }
 
 export const roomsData: Record<string, RoomData> = {
   "couple-cottage": {
     slug: "couple-cottage",
-    name: "Couple Cottage",
-    price: "₹7,500",
-    desc: "Tariff per night for 2 adults",
-    tag: "Balcony · Lake View",
-    mainImage: room1,
-    longDesc: "Elegantly finished with local teak and featuring a private balcony that opens directly to views of Lake Suvarna. This room blends quiet comfort with all modern luxury essentials.",
+    name: "Jal Kunj",
+    category: "Couple Cottage",
+    price: "₹6,499",
+    sunThuPrice: "₹6,499",
+    fridayPrice: "₹6,999",
+    saturdayPrice: "₹7,499",
+    desc: "Sun–Thu tariff per night for 2 adults",
+    tag: "Couple Cottage · Balcony · Lake View",
+    mainImage: "/jalkunj/jalkunj.webp",
+    longDesc:
+      "Elegantly finished with local teak and featuring a private balcony that opens directly to views of the Panshet backwaters. This room blends quiet comfort with all modern luxury essentials.",
     size: "450 sq ft",
-    occupancy: "2 Adults + 1 Child",
+    occupancy: "2 Adults",
     amenities: [
       "Private Balcony with Lake View",
       "King-size Posturepedic Bed",
@@ -56,63 +43,92 @@ export const roomsData: Record<string, RoomData> = {
       "In-room Electronic Safe",
     ],
     gallery: [
-      room1, cc1, cc2, cc3, cc4
+      "/jalkunj/jalkunj.webp",
+      "/jalkunj/WhatsApp Image 2026-12-22 at 16.10.09.webp",
+      "/jalkunj/WhatsApp Image 2026-12-22 at 16.10.09 (1).webp",
+      "/jalkunj/WhatsApp Image 2026-12-22 at 16.10.09 (2).webp",
     ],
   },
   "duplex": {
     slug: "duplex",
-    name: "Duplex",
+    name: "Jal Vatika",
+    category: "Duplex Cottage",
     price: "₹8,500",
-    desc: "Tariff per night for 2 adults",
-    tag: "Private Sitout · Garden View",
-    mainImage: room2,
-    longDesc: "Styled with traditional architectures and nestled inside our lush gardens. Features a cozy private sitout where you can enjoy early morning filter coffee while listening to bird calls.",
+    sunThuPrice: "₹8,500",
+    fridayPrice: "₹8,500",
+    saturdayPrice: "₹10,000",
+    desc: "Sun–Thu tariff per night for 4 adults",
+    tag: "Duplex Cottage · Lake View Loft",
+    mainImage: "/jalvatika/WhatsApp Image 2026-12-22 at 16.09.02.webp",
+    longDesc:
+      "A modern two-level lake-view duplex loft crafted for families and groups of four. Features a spacious ground-floor living and bedroom area with a king-size bed, plus an elevated mezzanine loft with two single beds and panoramic views of the Panshet backwaters.",
     size: "580 sq ft",
-    occupancy: "2 Adults + 1 Child",
+    occupancy: "4 Adults",
     amenities: [
-      "Private Sitout leading into the garden",
-      "Traditional wooden swings / seating",
-      "King-size Heritage Canopy Bed",
+      "1 King-size Bed + 2 Single Beds (Duplex Loft)",
+      "Private Lake-View Sitout / Balcony",
+      "Modern Two-Level Loft Layout",
       "High-speed Wi-Fi",
       "Air Conditioning",
       "Mini Bar & Electric Kettle",
-      "Spacious semi-open luxury shower",
+      "Modern Enclosed Rain Shower",
       "Premium organic bath toiletries",
     ],
-    gallery: [room2, ...sharedGallery],
+    gallery: [
+      "/jalvatika/WhatsApp Image 2026-12-22 at 16.09.02.webp",
+      "/jalvatika/WhatsApp Image 2026-12-22 at 16.09.02 (1).webp",
+      "/jalvatika/WhatsApp Image 2026-12-22 at 16.09.02 (2).webp",
+      "/jalvatika/WhatsApp Image 2026-12-22 at 16.09.02 (3).webp",
+    ],
   },
   "family-room": {
     slug: "family-room",
-    name: "Family Room",
-    price: "₹9,000",
-    desc: "Tariff per night for 2 adults",
-    tag: "Plunge Pool · Panoramic Lake View",
-    mainImage: room3,
-    longDesc: "Our premier suite featuring a private temperature-controlled plunge pool overlooking the grand lake. Large floor-to-ceiling windows ensure panoramic waterfront vistas from every corner.",
+    name: "Jal Niwas",
+    category: "Family Cottage",
+    price: "₹8,500",
+    sunThuPrice: "₹8,500",
+    fridayPrice: "₹9,500",
+    saturdayPrice: "₹11,000",
+    desc: "Sun–Thu tariff per night for up to 4 adults",
+    tag: "Family Cottage · Single-Level · Lake View",
+    mainImage: "/jalnivas/jalaniwas.webp",
+    longDesc:
+      "Our most spacious lake-view cottage, thoughtfully designed all on one level for comfortable family stays overlooking the Panshet backwaters. Features generous sleeping and living space so up to four adults can unwind together effortlessly.",
     size: "820 sq ft",
-    occupancy: "3 Adults or 2 Adults + 2 Children",
+    occupancy: "Up to 4 Adults",
     amenities: [
-      "Private Plunge Pool (temperature controlled)",
-      "Panoramic Lake View floor-to-ceiling windows",
-      "Separate Living Room & Dining space",
-      "King-size bed with Egyptian cotton sheets",
-      "Double vanity bathroom with deep soaking tub",
-      "Nespresso coffee machine & premium snack bar",
-      "24/7 dedicated butler call service",
+      "Spacious Single-Level Layout",
+      "Lake View Sitout & Living Area",
+      "Comfortable Bedding for Up to 4 Adults",
+      "Air Conditioning",
       "High-speed Wi-Fi & Smart TV",
+      "Electric Kettle & Tea/Coffee Setup",
+      "Modern Bathroom with Rain Shower",
+      "Premium Bath Amenities",
     ],
-    gallery: [room3, ...sharedGallery],
+    gallery: [
+      "/jalnivas/jalaniwas.webp",
+      "/jalnivas/WhatsApp Image 2026-12-22 at 16.07.44.webp",
+      "/jalnivas/WhatsApp Image 2026-12-22 at 16.07.44 (1).webp",
+      "/jalnivas/WhatsApp Image 2026-12-22 at 16.07.44 (2).webp",
+      "/jalnivas/WhatsApp Image 2026-12-22 at 16.07.44 (3).webp",
+    ],
   },
   "suite": {
     slug: "suite",
-    name: "Suite",
-    price: "₹10,000",
-    desc: "Tariff per night for 2 adults",
-    tag: "Bathtub · Private Garden",
-    mainImage: room4,
-    longDesc: "Completely secluded villas nestled underneath mature mango trees in our signature Aamrai grove. Perfect for honeymoons or families seeking unmatched privacy and natural tranquility.",
+    name: "Jal Vihar",
+    category: "Suite Cottage",
+    price: "₹9,000",
+    sunThuPrice: "₹9,000",
+    fridayPrice: "₹10,000",
+    saturdayPrice: "₹11,000",
+    desc: "Sun–Thu tariff per night for 2 adults",
+    tag: "Suite Cottage · Bathtub · Private Garden",
+    mainImage: "/jalvihar/jalavihar.webp",
+    longDesc:
+      "Completely secluded suite cottages nestled underneath mature mango trees in our signature Aamrai grove. Perfect for honeymoons or couples seeking unmatched privacy and natural tranquility.",
     size: "1,100 sq ft",
-    occupancy: "4 Adults or 2 Adults + 3 Children",
+    occupancy: "2 Adults",
     amenities: [
       "Sprawling private garden & sun loungers",
       "Outdoor luxury bathtub under a mango canopy",
@@ -123,6 +139,10 @@ export const roomsData: Record<string, RoomData> = {
       "Espresso machine & fully stocked mini bar",
       "Valet and laundry services",
     ],
-    gallery: [room4, ...sharedGallery],
+    gallery: [
+      "/jalvihar/jalavihar.webp",
+      "/jalvihar/WhatsApp Image 2026-12-22 at 16.11.10.webp",
+      "/jalvihar/WhatsApp Image 2026-12-22 at 16.11.10 (1).webp",
+    ],
   },
 };

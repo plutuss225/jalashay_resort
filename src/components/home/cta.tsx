@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import aerial from "@/assets/outsideImages/slider-2.webp";
+import aerial from "@/assets/sliderImage/slider-2.webp";
 import { useBookingModal } from "@/context/BookingModalContext";
 
 export function CTA() {

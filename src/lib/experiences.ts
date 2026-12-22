@@ -25,10 +25,10 @@ export const experiencesData: Record<string, ExperienceData> = {
     category: "Nature",
     description: "Watch the golden sun dip below the horizon from our premier wooden deck extension.",
     mainImage: backwater,
-    introText: "Extend your evening over the silent waters of Lake Suvarna. Jalashay's Sunset Deck is crafted from weather-worn teak, designed to feel entirely floating.",
+    introText: "Extend your evening over the silent Panshet backwaters. Jalashay's Sunset Deck is crafted from weather-worn teak, designed to feel entirely floating.",
     details: [
       "Open daily from 5:00 AM to 9:00 PM.",
-      "High tea and custom beverage service served directly on the deck between 4:30 PM and 6:30 PM.",
+      "High tea and custom beverage service served directly on the deck between 5:30 PM and 6:30 PM.",
       "Comfortable modular lounge seating with warm wind protection.",
     ],
     gallery: [backwater, image020A6170Webp],
@@ -67,7 +67,7 @@ export const experiencesData: Record<string, ExperienceData> = {
     category: "Celebrations",
     description: "Host grand weddings and sangeets on our sprawling manicured lawns right by the lake.",
     mainImage: villa,
-    introText: "Our crown jewel venue. With capacity to comfortably host up to 350+ guests, our lawns provide a pristine green canvas against the backdrop of Lake Suvarna's tranquil waters.",
+    introText: "Our crown jewel venue. With capacity to comfortably host up to 350+ guests, our lawns provide a pristine green canvas against the backdrop of the tranquil Panshet backwaters.",
     details: [
       "Stretches over 8,000 square feet of level lawn space.",
       "Direct road/resort access for event decorators and heavy setups.",

@@ -3,24 +3,29 @@ import Image from "next/image";
 
 import arrivalImg from "@/assets/hotel-lobby-reception.webp";
 import poolImg from "@/assets/outsideImages/020A6311.jpg";
+import sunsetImg from "@/assets/outsideImages/020A6455.jpg";
 import teaImg from "@/assets/highTea.webp";
-import foodImage from "@/assets/food_Image.jpg"
+import aartiImg from "@/assets/home_images/resort-home-7.webp";
+import foodImage from "@/assets/food_Image.jpg";
 import cinemaImg from "@/assets/open-air-cinema.webp";
+import bonfireImg from "@/assets/outsideImages/020A6524.jpg";
 import trekImg from "@/assets/jalashay-resort-drone-view-1.jpeg";
 import karaokeImg from "@/assets/karaoke-club.webp";
 import breakfastImg from "@/assets/jalashay-resort-exterior-6320.jpg";
-import checkoutImg from "@/assets/sliderImage/slider-4.webp";
 
 const schedule = [
-  { time: "2:00 PM", event: "Arrival & check-in", image: arrivalImg },
-  { time: "4–7 PM", event: "Pool sundowner", image: poolImg },
-  { time: "5:00 PM", event: "High tea", image: teaImg },
-  { time: "8:00 PM", event: "Karaoke", sub: "Saturday live music, soon", image: karaokeImg },
-  { time: "9:00 PM", event: "Seasonal buffet dinner", image: foodImage },
-  { time: "Late", event: "Open-air cinema", sub: "coming soon", image: cinemaImg },
+  { time: "2:00 PM", event: "Arrival & check-in", sub: "Early check-in subject to availability", image: arrivalImg },
+  { time: "3–5 PM", event: "Pool & leisure", image: poolImg },
+  { time: "5–6:15 PM", event: "Sunset by the lake", image: sunsetImg },
+  { time: "5:30–6:30 PM", event: "High tea", sub: "Served on the Sunset Deck", image: teaImg },
+  { time: "6:30 PM", event: "Mahadev aarti by the lake", image: aartiImg },
+  { time: "7:30–9 PM", event: "Karaoke / Live music", sub: "Live music every Saturday", image: karaokeImg },
+  { time: "9–10:30 PM", event: "Seasonal buffet dinner", image: foodImage },
+  { time: "10:30 PM–12 AM", event: "Open-air cinema", image: cinemaImg },
+  { time: "10:30 PM–12 AM", event: "Bonfire", image: bonfireImg },
   { time: "7:00 AM", event: "Sunrise trek & trail", image: trekImg },
-  { time: "9:00 AM", event: "Breakfast", image: breakfastImg },
-  { time: "10:00 AM", event: "Check-out" },
+  { time: "8:30–10 AM", event: "Breakfast", image: breakfastImg },
+  { time: "11:00 AM", event: "Check-out" },
 ];
 
 export function Itinerary() {

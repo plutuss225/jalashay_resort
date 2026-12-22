@@ -29,32 +29,60 @@ export function LazyVideo({
     const el = containerRef.current;
     if (!el) return;
 
+    const isBot = /bot|crawl|spider|slurp|lighthouse|headless|bingpreview|facebookexternalhit|whatsapp/i.test(
+      navigator.userAgent
+    );
+    const conn = (
+      navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+    ).connection;
+    const saveData = Boolean(
+      conn?.saveData || conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g"
+    );
+    if (isBot || saveData) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setShouldLoad(true);
             setIsInView(true);
-            if (videoRef.current) {
-              videoRef.current.play().catch(() => {});
-            }
           } else {
             setIsInView(false);
-            if (videoRef.current) {
-              videoRef.current.pause();
-            }
           }
         });
       },
       {
-        rootMargin: "100px",
-        threshold: 0.1,
+        rootMargin: "0px",
+        threshold: 0.25,
       }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, [clickToPlay]);
+
+  // Play when visible in viewport; pause when out of view or tab hidden
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!shouldLoad || !video) return;
+
+    if (isInView && !document.hidden) {
+      video.muted = true;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+
+    const handleVisibility = () => {
+      if (document.hidden) {
+        video.pause();
+      } else if (isInView) {
+        video.play().catch(() => {});
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
+  }, [shouldLoad, isInView]);
 
   const handlePlayClick = () => {
     setShouldLoad(true);
@@ -71,13 +99,13 @@ export function LazyVideo({
           ref={videoRef}
           src={src}
           poster={poster}
-          autoPlay={isInView}
+          autoPlay
           muted
           loop
           playsInline
           controls={clickToPlay}
           webkit-playsinline="true"
-          preload="none"
+          preload="metadata"
           controlsList="nodownload noplaybackrate nofullscreen"
           disablePictureInPicture
           disableRemotePlayback
