@@ -27,17 +27,19 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <EstateVideoSection />
-        <Introduction />
-        <ResortHighlights />
-        <HotelsSection />
-        <PoolsSection />
-        <DiningSection />
-        <SpaSection />
-        <ExperiencesSection />
-        <OffersSection />
-        <GallerySection items={galleryMedia} />
-        <ReviewsSection />
+        <div className="relative z-10">
+          <EstateVideoSection />
+          <Introduction />
+          <ResortHighlights />
+          <HotelsSection />
+          <PoolsSection />
+          <DiningSection />
+          <SpaSection />
+          <ExperiencesSection />
+          <OffersSection />
+          <GallerySection items={galleryMedia} />
+          <ReviewsSection />
+        </div>
       </main>
       <Footer />
       <BackToTop />

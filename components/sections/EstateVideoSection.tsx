@@ -52,7 +52,7 @@ export default function EstateVideoSection() {
     <section
       id="estate-view"
       ref={sectionRef}
-      className="relative h-[220vh] w-full bg-[var(--color-charcoal)]"
+      className="relative z-10 h-[220vh] w-full bg-[var(--color-charcoal)] shadow-[0_-24px_60px_rgba(0,0,0,0.35)]"
     >
       {/* Sticky full-viewport lagoon stage */}
       <div className="sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden">

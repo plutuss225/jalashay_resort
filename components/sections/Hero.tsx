@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { LUXURY_EASE } from "@/lib/animations";
@@ -15,26 +14,17 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[var(--color-charcoal)]"
+      className="sticky top-0 z-0 flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[var(--color-charcoal)]"
     >
-      {/* Background Photo + looping demo.mp4 */}
+      {/* Background looping demo.mp4 */}
       <div className="absolute inset-0">
         <div className="animate-ken-burns relative h-full w-full will-change-transform">
-          <Image
-            src="/images/hero/IMG_0405.JPG"
-            alt="Jalashay Resort infinity pool and tropical horizon"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
           <video
             autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
-            poster="/images/hero/hero-sanctuary.jpg"
+            preload="auto"
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover object-center"
           >
