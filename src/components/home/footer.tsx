@@ -71,10 +71,10 @@ export function Footer() {
         <div className="pt-10 flex flex-col md:flex-row items-center justify-between text-xs text-primary-foreground/50 gap-4">
           <span>© {new Date().getFullYear()} Jalashay Resort. All rights reserved.</span>
           <div className="flex gap-8 uppercase tracking-[0.2em]">
-            <a href="https://www.instagram.com/jalashayexperiences?igsh=Y2t5ZmF3azJ6Nmpx" target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--gold)]">
+            <a href="https://www.instagram.com/jalashayresort" target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--gold)]">
               Instagram
             </a>
-            <a href="https://www.facebook.com/people/Jalashay-Resort/61578448988796/?rdid=oNaznBWEbRkVib8H&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F196Yxy8Zqd%2F" target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--gold)]">
+            <a href="https://www.facebook.com/profile.php?id=61597298341709" target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--gold)]">
               Facebook
             </a>
             <Link href="/privacy" prefetch={false} className="hover:text-[color:var(--gold)]">
