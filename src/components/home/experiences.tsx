@@ -9,7 +9,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import poolImg from "@/assets/outsideImages/020A6311.jpg";
-import spaImg from "@/assets/spa.jpg";
+import diningImg from "@/assets/food_Image.jpg";
 import cinemaImg from "@/assets/open-air-cinema.webp";
 
 export function Experiences() {
@@ -30,8 +30,8 @@ export function Experiences() {
             Moments that <em>linger</em> long after you leave.
           </h2>
           <p className="mt-6 text-muted-foreground font-light">
-            From sunrise yoga on the deck to candlelit tasting menus — each day is curated, never
-            scheduled.
+            From sunset decks and evening aarti to bonfires, open-air cinema, and seasonal buffet
+            dining — each day flows naturally.
           </p>
         </div>
         <div className="grid md:grid-cols-4 gap-6">
@@ -104,11 +104,11 @@ export function Experiences() {
               </div>
             </div>
 
-            {/* On Request */}
+            {/* Evening Rituals */}
             <div className="relative group rounded-3xl overflow-hidden border border-border/20 shadow-xl">
               <Image 
-                src={spaImg} 
-                alt="On Request" 
+                src={cinemaImg} 
+                alt="Evening Rituals" 
                 fill 
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-[1200ms]" 
@@ -117,21 +117,22 @@ export function Experiences() {
               <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                 <h3 className="text-xs uppercase tracking-[0.2em] font-semibold text-white mb-6 flex items-center gap-3">
                   <span className="w-2 h-2 rounded-full bg-white/80 shadow-[0_0_10px_rgba(255,255,255,0.5)]"></span>
-                  On Request
+                  Evening Rituals
                 </h3>
                 <ul className="space-y-4 text-white/90 font-light text-sm">
-                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Spa</li>
-                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Boating</li>
-                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Select workshops</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Sunset by the lake (5–6:15 PM)</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>High tea on Sunset Deck (5:30–6:30 PM)</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Mahadev aarti by the lake (6:30 PM)</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Bonfire under the stars (10:30 PM–12 AM)</li>
                 </ul>
               </div>
             </div>
 
-            {/* Rolling Out Soon */}
+            {/* Dining & Celebrations */}
             <div className="relative group rounded-3xl overflow-hidden border border-border/20 shadow-xl">
               <Image 
-                src={cinemaImg} 
-                alt="Rolling Out Soon" 
+                src={diningImg} 
+                alt="Dining and Celebrations" 
                 fill 
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover group-hover:scale-105 transition-transform duration-[1200ms]" 
@@ -140,10 +141,12 @@ export function Experiences() {
               <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                 <h3 className="text-xs uppercase tracking-[0.2em] font-semibold text-white mb-6 flex items-center gap-3">
                   <span className="w-2 h-2 rounded-full bg-white/40"></span>
-                  Rolling Out Soon
+                  Dining &amp; Packages
                 </h3>
                 <ul className="space-y-4 text-white/90 font-light text-sm">
-                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Workshops</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Seasonal veg &amp; non-veg buffet</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Day outing packages</li>
+                  <li className="flex items-center gap-3"><span className="w-1 h-1 bg-white/50 rounded-full"></span>Lakeside wedding lawns</li>
                 </ul>
               </div>
             </div>

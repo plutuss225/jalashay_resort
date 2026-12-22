@@ -1,5 +1,4 @@
 // Basic core assets
-import spa from "@/assets/spa.jpg";
 import hero from "@/assets/hero.jpg";
 import image020A6170Webp from "@/assets/jalashay-resort-room-vista.webp";
 import slider5 from "@/assets/sliderImage/slider-5.webp";
@@ -56,7 +55,6 @@ export interface MediaItem {
 export const galleryMedia: MediaItem[] = [
   // Interleaved media (lightest clip first, videos spaced apart so /gallery doesn't download 9 videos at once)
   { type: "video", src: "/jalashay-resort-lakeside-breeze.webm", alt: "Lakeside Breeze Video" },
-  { type: "image", src: spa, alt: "Wellness Spa Sanctuary" },
   { type: "image", src: hero, alt: "Resort Heritage Frontage" },
   { type: "image", src: weddingLawn, alt: "Wedding Lawn Setup" },
   { type: "image", src: image020A6170Webp, alt: "Resort Room Vista" },
@@ -100,8 +98,8 @@ export const galleryMedia: MediaItem[] = [
   { type: "video", src: "/jalashay-resort-drone-aerial-flight.webm", alt: "Resort drone aerial flight" },
   { type: "image", src: home9, alt: "Cozy Garden Bench" },
   { type: "image", src: sliderImg1, alt: "Luxury Bed setup" },
-  { type: "image", src: sliderImg2, alt: "Suite Private Pool" },
-  { type: "image", src: sliderImg3, alt: "Spa Massage Room" },
+  { type: "image", src: sliderImg2, alt: "Cottage Bedroom Interior" },
+  { type: "image", src: sliderImg3, alt: "Manicured Resort Lawn" },
 
   { type: "video", src: "/jalashay-resort-tranquil-water-vista.webm", alt: "Tranquil Water Vista" },
   { type: "image", src: sliderImg4, alt: "Lakeside Sunset Deck View" },

@@ -5,7 +5,7 @@ import img3 from "@/assets/sliderImage/slider-5.webp";
 
 export function Dining() {
   const items = [
-    { t: "Backwater Cruise", sub: "Guided Boat Tour", d: "Explore the serene Panshet backwaters ecosystem" },
+    { t: "Panshet Backwaters", sub: "Lakeside Vistas", d: "Unwind beside the tranquil Panshet backwaters at golden hour" },
     { t: "Lakeside Mahadev Temple", sub: "Evening Aarti · 6:30 PM", d: "A tranquil carved stone shrine overlooking the Panshet waters" },
     { t: "Nature Trails", sub: "Guided Hikes", d: "Discover local flora and hidden viewpoints" },
   ];
@@ -22,7 +22,7 @@ export function Dining() {
             </h2>
           </div>
           <p className="text-muted-foreground font-light leading-relaxed">
-            Jalashay is nestled amidst the serene Panshet backwaters and Sahyadri hills. Join our peaceful 6:30 PM Mahadev aarti by the water, navigate the calm backwaters, or hike through scenic forest trails.
+            Jalashay is nestled amidst the serene Panshet backwaters and Sahyadri hills. Join our peaceful 6:30 PM Mahadev aarti by the water, take in panoramic backwater views, or hike through scenic forest trails.
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-6">

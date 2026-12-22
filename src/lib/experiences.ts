@@ -4,7 +4,6 @@ import yoga from "@/assets/outsideImages/020A6238.webp";
 import villa from "@/assets/wedding-lawn.webp";
 
 import diningJpg from "@/assets/dining.jpg";
-import spaJpg from "@/assets/spa.jpg";
 import image020A6170Webp from "@/assets/jalashay-resort-room-vista.webp";
 
 export interface ExperienceData {
@@ -59,7 +58,7 @@ export const experiencesData: Record<string, ExperienceData> = {
       "Ideal for catching up on a book, private conversations, or board games.",
       "Surrounded by local flora including jasmine, frangipani, and hibiscus.",
     ],
-    gallery: [yoga, spaJpg, backwater],
+    gallery: [yoga, image020A6170Webp, backwater],
   },
   "lawn-side-ceremony": {
     slug: "lawn-side-ceremony",
@@ -73,6 +72,6 @@ export const experiencesData: Record<string, ExperienceData> = {
       "Direct road/resort access for event decorators and heavy setups.",
       "Stunning sunset photography potential with the water directly behind your altar.",
     ],
-    gallery: [villa, diningJpg, spaJpg],
+    gallery: [villa, diningJpg, backwater],
   },
 };
