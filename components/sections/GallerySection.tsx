@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
@@ -128,98 +129,102 @@ export default function GallerySection({ items }: GallerySectionProps) {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {activeItem && activeIdx !== null && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeItem.caption}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            onClick={() => setActiveIdx(null)}
-            className="lightbox-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-black/88 p-4 md:p-10"
-          >
-            <button
-              type="button"
-              onClick={() => setActiveIdx(null)}
-              aria-label="Close gallery lightbox"
-              className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[var(--color-gold-light)] hover:text-[var(--color-gold-light)] cursor-pointer"
-            >
-              <X className="h-5 w-5" strokeWidth={1.5} />
-            </button>
+      {/* Lightbox Modal rendered in a portal so it escapes sticky section stacking contexts */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {activeItem && activeIdx !== null && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={activeItem.caption}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                onClick={() => setActiveIdx(null)}
+                className="lightbox-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-black/88 p-4 md:p-10"
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveIdx(null)}
+                  aria-label="Close gallery lightbox"
+                  className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-[var(--color-gold-light)] hover:text-[var(--color-gold-light)] cursor-pointer"
+                >
+                  <X className="h-5 w-5" strokeWidth={1.5} />
+                </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setActiveIdx(
-                  (activeIdx - 1 + galleryItems.length) % galleryItems.length
-                );
-              }}
-              aria-label="Previous image"
-              className="absolute left-4 md:left-8 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[var(--color-gold-light)] hover:text-[var(--color-gold-light)] cursor-pointer"
-            >
-              <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
-            </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveIdx(
+                      (activeIdx - 1 + galleryItems.length) % galleryItems.length
+                    );
+                  }}
+                  aria-label="Previous image"
+                  className="absolute left-4 md:left-8 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[var(--color-gold-light)] hover:text-[var(--color-gold-light)] cursor-pointer"
+                >
+                  <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
+                </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setActiveIdx((activeIdx + 1) % galleryItems.length);
-              }}
-              aria-label="Next image"
-              className="absolute right-4 md:right-8 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[var(--color-gold-light)] hover:text-[var(--color-gold-light)] cursor-pointer"
-            >
-              <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
-            </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveIdx((activeIdx + 1) % galleryItems.length);
+                  }}
+                  aria-label="Next image"
+                  className="absolute right-4 md:right-8 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[var(--color-gold-light)] hover:text-[var(--color-gold-light)] cursor-pointer"
+                >
+                  <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
+                </button>
 
-            <motion.div
-              key={activeItem.id}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.35, ease: LUXURY_EASE }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
-                {activeItem.type === "video" ? (
-                  <video
-                    src={activeItem.src}
-                    controls
-                    autoPlay
-                    playsInline
-                    className="h-full w-full object-contain"
-                  />
-                ) : (
-                  <Image
-                    src={activeItem.src}
-                    alt={activeItem.alt}
-                    fill
-                    sizes="92vw"
-                    className="object-contain"
-                  />
-                )}
-              </div>
-              <div className="mt-4 flex items-center justify-between text-white">
-                <div>
-                  <span className="text-[0.62rem] uppercase tracking-[0.24em] text-[var(--color-gold-light)]">
-                    {activeItem.category}
-                  </span>
-                  <p className="font-display text-xl">{activeItem.caption}</p>
-                </div>
-                <span className="text-xs text-white/55 tabular-nums">
-                  {activeIdx + 1} / {galleryItems.length}
-                </span>
-              </div>
-            </motion.div>
-          </motion.div>
+                <motion.div
+                  key={activeItem.id}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-5xl"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+                    {activeItem.type === "video" ? (
+                      <video
+                        src={activeItem.src}
+                        controls
+                        autoPlay
+                        playsInline
+                        className="h-full w-full object-contain"
+                      />
+                    ) : (
+                      <Image
+                        src={activeItem.src}
+                        alt={activeItem.alt}
+                        fill
+                        sizes="92vw"
+                        className="object-contain"
+                      />
+                    )}
+                  </div>
+                  <div className="mt-4 flex items-center justify-between text-white">
+                    <div>
+                      <span className="text-[0.62rem] uppercase tracking-[0.24em] text-[var(--color-gold-light)]">
+                        {activeItem.category}
+                      </span>
+                      <p className="font-display text-xl">{activeItem.caption}</p>
+                    </div>
+                    <span className="text-xs text-white/55 tabular-nums">
+                      {activeIdx + 1} / {galleryItems.length}
+                    </span>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

@@ -15,6 +15,7 @@ import ReviewsSection from "@/components/sections/ReviewsSection";
 import ScrollProgress from "@/components/common/ScrollProgress";
 import BackToTop from "@/components/common/BackToTop";
 import CustomCursor from "@/components/common/CustomCursor";
+import OverlapSection from "@/components/common/OverlapSection";
 import { getGalleryMedia } from "@/lib/gallery";
 
 export default function Home() {
@@ -25,23 +26,45 @@ export default function Home() {
       <ScrollProgress />
       <CustomCursor />
       <Header />
-      <main>
+      <main className="relative z-0">
         <Hero />
-        <div className="relative z-10">
+        <div className="relative z-[2]">
           <EstateVideoSection />
-          <Introduction />
-          <ResortHighlights />
-          <HotelsSection />
-          <PoolsSection />
-          <DiningSection />
-          <SpaSection />
-          <ExperiencesSection />
-          <OffersSection />
-          <GallerySection items={galleryMedia} />
-          <ReviewsSection />
         </div>
+        <OverlapSection zIndex={3}>
+          <Introduction />
+        </OverlapSection>
+        <OverlapSection zIndex={4}>
+          <ResortHighlights />
+        </OverlapSection>
+        <OverlapSection zIndex={5}>
+          <HotelsSection />
+        </OverlapSection>
+        <OverlapSection zIndex={6}>
+          <PoolsSection />
+        </OverlapSection>
+        <OverlapSection zIndex={7}>
+          <DiningSection />
+        </OverlapSection>
+        <OverlapSection zIndex={8}>
+          <SpaSection />
+        </OverlapSection>
+        <OverlapSection zIndex={9}>
+          <ExperiencesSection />
+        </OverlapSection>
+        <OverlapSection zIndex={10}>
+          <OffersSection />
+        </OverlapSection>
+        <OverlapSection zIndex={11}>
+          <GallerySection items={galleryMedia} />
+        </OverlapSection>
+        <OverlapSection zIndex={12}>
+          <ReviewsSection />
+        </OverlapSection>
       </main>
-      <Footer />
+      <div className="relative z-[13]">
+        <Footer />
+      </div>
       <BackToTop />
     </>
   );
