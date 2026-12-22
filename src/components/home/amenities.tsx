@@ -23,10 +23,10 @@ export function Amenities() {
       d: "Multi-cuisine dining with warm interiors and views over the water.",
     },
     {
-      t: "Lakeside & Boating",
-      d: "Serene lake frontage today, with boating experiences arriving soon.",
+      t: "Lakeside Sunset Deck",
+      d: "Panoramic water views, evening high tea, and 6:30 PM Mahadev aarti.",
     },
-    { t: "Library Lounge", d: "Rare books, fireside reading, single-origin coffee." },
+    { t: "Open-Air Cinema & Bonfire", d: "Evening screenings and lakeside bonfires from 10:30 PM to midnight." },
     { t: "Pet-Friendly Stays", d: "Pets welcome at ₹500 / pet (not allowed in the dining area)." },
   ];
   return (
