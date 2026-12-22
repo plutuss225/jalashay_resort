@@ -27,7 +27,7 @@ const TESTIMONIALS: Testimonial[] = [
       "“Beautiful location and very relaxing environment. A must-visit for family and friends!”",
     guest: "Sneha Patil",
     city: "Mumbai",
-    avatar: "/images/resort/spa-deck.jpg",
+    avatar: "/images/og/WhatsApp Image 2026-12-21 at 20.05.56.jpeg",
   },
   {
     id: "t3",
@@ -43,7 +43,7 @@ const TESTIMONIALS: Testimonial[] = [
       "“We hosted our lakeside wedding here and every single guest was mesmerized by the sunset mandap.”",
     guest: "Meera & Aarav Joshi",
     city: "Nashik",
-    avatar: "/images/resort/wedding-mandap.jpg",
+    avatar: "/images/wedding/WhatsApp Image 2026-12-21 at 20.15.17.jpeg",
   },
 ];
 

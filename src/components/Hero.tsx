@@ -46,21 +46,11 @@ export function Hero({ onExploreClick, onOpenCommission }: HeroProps) {
   const [guestName, setGuestName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
   const [bgChoice, setBgChoice] = useState<"clean" | "ref">("clean");
-  const [logoScroll, setLogoScroll] = useState(0);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const progress = Math.min(1, Math.max(0, window.scrollY / 260));
-      setLogoScroll(progress);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const ctx = gsap.context(() => {
       // Initial cinematic entrance timeline
@@ -155,22 +145,23 @@ export function Hero({ onExploreClick, onOpenCommission }: HeroProps) {
           },
         });
 
-        // 2. Hero typography decisively SWAPS UP and hides on scroll down,
-        // and REVERSES / REVEALS FULLY when scrolling back up ("swap up / scroll up")
+        // 2. Hero typography smoothly slides & fades up on scroll down
         if (mainDisplayWrapperRef.current) {
           gsap.fromTo(
             mainDisplayWrapperRef.current,
-            { y: 0, opacity: 1 },
+            { y: 0, scale: 1, opacity: 1 },
             {
-              y: -190,
+              y: -140,
+              scale: 0.92,
               opacity: 0,
-              ease: "power1.inOut",
+              ease: "power1.out",
+              force3D: true,
               immediateRender: false,
               scrollTrigger: {
                 trigger: containerRef.current,
                 start: "top top",
-                end: "top -55%",
-                scrub: true,
+                end: "top -45%",
+                scrub: 0.35,
               },
             }
           );
@@ -181,15 +172,16 @@ export function Hero({ onExploreClick, onOpenCommission }: HeroProps) {
             ribbonWrapperRef.current,
             { y: 0, opacity: 1 },
             {
-              y: -140,
+              y: -120,
               opacity: 0,
-              ease: "power1.inOut",
+              ease: "power1.out",
+              force3D: true,
               immediateRender: false,
               scrollTrigger: {
                 trigger: containerRef.current,
                 start: "top top",
-                end: "top -50%",
-                scrub: true,
+                end: "top -45%",
+                scrub: 0.35,
               },
             }
           );
@@ -200,15 +192,16 @@ export function Hero({ onExploreClick, onOpenCommission }: HeroProps) {
             captionWrapperRef.current,
             { y: 0, opacity: 1 },
             {
-              y: -100,
+              y: -90,
               opacity: 0,
-              ease: "power1.inOut",
+              ease: "power1.out",
+              force3D: true,
               immediateRender: false,
               scrollTrigger: {
                 trigger: containerRef.current,
                 start: "top top",
-                end: "top -45%",
-                scrub: true,
+                end: "top -40%",
+                scrub: 0.35,
               },
             }
           );
@@ -221,84 +214,115 @@ export function Hero({ onExploreClick, onOpenCommission }: HeroProps) {
             {
               y: -50,
               opacity: 0,
-              ease: "power1.inOut",
+              ease: "power1.out",
+              force3D: true,
               immediateRender: false,
               scrollTrigger: {
                 trigger: containerRef.current,
                 start: "top top",
-                end: "top -40%",
-                scrub: true,
+                end: "top -35%",
+                scrub: 0.35,
               },
             }
           );
         }
 
-        // 3. High-Intensity Volumetric Clouds and Alpine Mist Billow in Across the Residence
+        // 3. GPU-Composited Volumetric Cloud & Mist Transition (60fps on mobile & desktop)
         if (cloudsWrapperRef.current) {
+          const isMobile = window.innerWidth < 768;
           const cloudTl = gsap.timeline({
             scrollTrigger: {
               trigger: containerRef.current,
               start: "top top",
               end: "bottom top",
-              scrub: true,
+              scrub: 0.45,
             },
           });
 
-          // Overall cloud layer emerges smoothly as you leave hero (starting at 0.12)
+          // Overall cloud layer fades in gently as user scrolls down
           cloudTl.fromTo(
             cloudsWrapperRef.current,
             { opacity: 0 },
-            { opacity: 1, ease: "none", duration: 0.35 },
-            0.12
+            { opacity: 1, ease: "power1.out", duration: 0.4 },
+            0.05
           );
 
-          // Left heavy cloud bank rises high and billows across the residence
+          // Left cloud bank drifts inward and rises
           if (cloudLeftRef.current) {
             cloudTl.fromTo(
               cloudLeftRef.current,
-              { y: 390, x: -90, scale: 0.85, opacity: 0 },
-              { y: -260, x: 90, scale: 1.35, opacity: 1.0, ease: "none", duration: 0.88 },
-              0.12
+              { y: isMobile ? 180 : 300, x: isMobile ? -40 : -90, scale: 0.92, opacity: 0 },
+              {
+                y: isMobile ? -60 : -160,
+                x: isMobile ? 35 : 80,
+                scale: isMobile ? 1.12 : 1.25,
+                opacity: 0.98,
+                ease: "power1.out",
+                force3D: true,
+                duration: 0.92,
+              },
+              0.05
             );
           }
 
-          // Right heavy cloud bank rises high and billows across the colonnade
+          // Right cloud bank drifts inward and rises
           if (cloudRightRef.current) {
             cloudTl.fromTo(
               cloudRightRef.current,
-              { y: 410, x: 90, scale: 0.85, opacity: 0 },
-              { y: -280, x: -80, scale: 1.4, opacity: 1.0, ease: "none", duration: 0.88 },
-              0.12
+              { y: isMobile ? 200 : 320, x: isMobile ? 40 : 90, scale: 0.92, opacity: 0 },
+              {
+                y: isMobile ? -70 : -180,
+                x: isMobile ? -35 : -80,
+                scale: isMobile ? 1.15 : 1.28,
+                opacity: 0.98,
+                ease: "power1.out",
+                force3D: true,
+                duration: 0.92,
+              },
+              0.05
             );
           }
 
-          // Center grand cumulus cloud tower swells up dramatically
+          // Center cumulus cloud swells smoothly across horizon
           if (cloudCenterRef.current) {
             cloudTl.fromTo(
               cloudCenterRef.current,
-              { y: 450, scale: 0.75, opacity: 0 },
-              { y: -220, scale: 1.5, opacity: 1.0, ease: "none", duration: 0.82 },
-              0.18
+              { y: isMobile ? 210 : 340, scale: 0.88, opacity: 0 },
+              {
+                y: isMobile ? -40 : -140,
+                scale: isMobile ? 1.15 : 1.32,
+                opacity: 1,
+                ease: "power1.out",
+                force3D: true,
+                duration: 0.9,
+              },
+              0.08
             );
           }
 
-          // Dense horizon fog blanket rises smoothly from bottom
+          // Dense warm mist deck rises smoothly to blend seamlessly into #ece7df
           if (cloudBaseRef.current) {
             cloudTl.fromTo(
               cloudBaseRef.current,
-              { y: 380, opacity: 0 },
-              { y: 0, opacity: 1.0, ease: "none", duration: 0.82 },
-              0.18
+              { y: isMobile ? 240 : 340, opacity: 0 },
+              { y: 0, opacity: 1, ease: "power1.out", force3D: true, duration: 0.88 },
+              0.1
             );
           }
 
-          // Fast wispy mist streaks float horizontally across
+          // Soft horizontal mist veil glides laterally
           if (cloudWispsRef.current) {
             cloudTl.fromTo(
               cloudWispsRef.current,
-              { x: -200, opacity: 0 },
-              { x: 160, opacity: 1.0, ease: "none", duration: 0.82 },
-              0.18
+              { x: isMobile ? -60 : -140, opacity: 0 },
+              {
+                x: isMobile ? 60 : 140,
+                opacity: 0.85,
+                ease: "power1.out",
+                force3D: true,
+                duration: 0.88,
+              },
+              0.1
             );
           }
         }
@@ -311,11 +335,11 @@ export function Hero({ onExploreClick, onOpenCommission }: HeroProps) {
   return (
     <section
       ref={containerRef}
-      className="relative w-full h-screen min-h-[700px] select-none flex flex-col justify-between overflow-hidden lg:overflow-visible"
+      className="relative w-full h-[100svh] min-h-[640px] select-none flex flex-col justify-between overflow-x-clip overflow-y-visible"
     >
       {/* Background Architectural Plate */}
-      <div ref={bgImageRef} className="absolute inset-0 w-full h-full min-h-screen z-0 will-change-transform">
-        <div className="relative w-full h-full min-h-screen overflow-hidden">
+      <div ref={bgImageRef} className="absolute inset-0 w-full h-full min-h-[100svh] z-0 will-change-transform">
+        <div className="relative w-full h-full min-h-[100svh] overflow-hidden">
           <video
             autoPlay
             muted
@@ -334,172 +358,82 @@ export function Hero({ onExploreClick, onOpenCommission }: HeroProps) {
         </div>
       </div>
 
-      {/* Hidden Photorealistic SVG Cloud Filters */}
-      <svg className="absolute w-0 h-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <defs>
-          <filter id="photorealisticCloudFilter" x="-30%" y="-30%" width="160%" height="160%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.014 0.022" numOctaves="4" seed="17" result="cloudNoise" />
-            <feDisplacementMap in="SourceGraphic" in2="cloudNoise" scale="75" xChannelSelector="R" yChannelSelector="G" result="displacedCloud" />
-            <feGaussianBlur in="displacedCloud" stdDeviation="5" result="softCloud" />
-          </filter>
-          <radialGradient id="realCloudWhite" cx="45%" cy="45%" r="55%">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="1.0" />
-            <stop offset="40%" stopColor="#ffffff" stopOpacity="0.96" />
-            <stop offset="70%" stopColor="#f8fafc" stopOpacity="0.82" />
-            <stop offset="90%" stopColor="#f1f5f9" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="realCloudShadow" cx="50%" cy="60%" r="55%">
-            <stop offset="0%" stopColor="#f8fafc" stopOpacity="0.95" />
-            <stop offset="50%" stopColor="#e2e8f0" stopOpacity="0.75" />
-            <stop offset="80%" stopColor="#cbd5e1" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-      </svg>
-
-      {/* Volumetric Photorealistic Cloud & Mist Transition Layer */}
+      {/* GPU-Composited Volumetric Cloud & Mist Transition Layer */}
       <div
         ref={cloudsWrapperRef}
-        className="absolute inset-0 z-10 pointer-events-none overflow-hidden opacity-0 will-change-transform"
+        className="absolute inset-0 z-10 pointer-events-none overflow-hidden opacity-0 will-change-[opacity]"
       >
-        {/* Left Cloud Bank - Towering White Cumulus */}
+        {/* Left Cloud Bank */}
         <div
           ref={cloudLeftRef}
-          className="absolute -bottom-24 -left-32 w-[800px] sm:w-[1100px] lg:w-[1500px] h-[520px] sm:h-[700px] pointer-events-none will-change-transform"
+          className="absolute -bottom-16 -left-[18vw] sm:-left-32 w-[115vw] sm:w-[1100px] lg:w-[1400px] h-[44vh] sm:h-[620px] pointer-events-none will-change-transform"
         >
-          <svg
-            viewBox="0 0 1500 700"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-full filter drop-shadow-[0_20px_30px_rgba(0,0,0,0.15)]"
-          >
-            <g filter="url(#photorealisticCloudFilter)">
-              {/* Cloud base shading */}
-              <circle cx="500" cy="520" r="260" fill="url(#realCloudShadow)" />
-              <circle cx="800" cy="440" r="240" fill="url(#realCloudShadow)" />
-              {/* Main billowing white cumulus puffs */}
-              <circle cx="440" cy="480" r="270" fill="url(#realCloudWhite)" />
-              <circle cx="720" cy="400" r="250" fill="url(#realCloudWhite)" />
-              <circle cx="1020" cy="510" r="220" fill="url(#realCloudWhite)" />
-              <circle cx="580" cy="290" r="220" fill="url(#realCloudWhite)" />
-              <circle cx="820" cy="270" r="210" fill="url(#realCloudWhite)" />
-              <circle cx="340" cy="350" r="190" fill="url(#realCloudWhite)" />
-              <circle cx="480" cy="200" r="160" fill="url(#realCloudWhite)" />
-              <path
-                d="M 60,700 Q 220,460 540,480 Q 860,340 1140,500 Q 1340,580 1500,700 Z"
-                fill="#ffffff"
-                fillOpacity="0.95"
-              />
-            </g>
-          </svg>
+          <img
+            src="/images/cloud-transition.webp"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="w-full h-full object-cover object-bottom opacity-95"
+          />
         </div>
 
-        {/* Right Cloud Bank - Towering White Cumulus */}
+        {/* Right Cloud Bank */}
         <div
           ref={cloudRightRef}
-          className="absolute -bottom-24 -right-32 w-[800px] sm:w-[1100px] lg:w-[1520px] h-[540px] sm:h-[720px] pointer-events-none will-change-transform"
+          className="absolute -bottom-16 -right-[18vw] sm:-right-32 w-[115vw] sm:w-[1100px] lg:w-[1420px] h-[46vh] sm:h-[640px] pointer-events-none will-change-transform"
         >
-          <svg
-            viewBox="0 0 1520 720"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-full filter drop-shadow-[0_20px_30px_rgba(0,0,0,0.15)]"
-          >
-            <g filter="url(#photorealisticCloudFilter)">
-              {/* Cloud base shading */}
-              <circle cx="1060" cy="520" r="270" fill="url(#realCloudShadow)" />
-              <circle cx="780" cy="440" r="240" fill="url(#realCloudShadow)" />
-              {/* Main billowing white cumulus puffs */}
-              <circle cx="1080" cy="480" r="280" fill="url(#realCloudWhite)" />
-              <circle cx="800" cy="410" r="250" fill="url(#realCloudWhite)" />
-              <circle cx="520" cy="520" r="220" fill="url(#realCloudWhite)" />
-              <circle cx="940" cy="280" r="230" fill="url(#realCloudWhite)" />
-              <circle cx="700" cy="310" r="210" fill="url(#realCloudWhite)" />
-              <circle cx="1220" cy="380" r="200" fill="url(#realCloudWhite)" />
-              <circle cx="1040" cy="210" r="170" fill="url(#realCloudWhite)" />
-              <path
-                d="M 100,720 Q 400,500 760,460 Q 1100,320 1340,490 Q 1440,580 1520,720 Z"
-                fill="#ffffff"
-                fillOpacity="0.95"
-              />
-            </g>
-          </svg>
+          <img
+            src="/images/cloud-transition.webp"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="w-full h-full object-cover object-bottom -scale-x-100 opacity-95"
+          />
         </div>
 
-        {/* Center Grand Cumulus Tower */}
+        {/* Center Cumulus Mist */}
         <div
           ref={cloudCenterRef}
-          className="absolute -bottom-16 left-1/2 -translate-x-1/2 w-[1100px] sm:w-[1600px] lg:w-[2200px] h-[520px] sm:h-[680px] pointer-events-none will-change-transform"
+          className="absolute -bottom-12 left-1/2 -translate-x-1/2 w-[150vw] sm:w-[1500px] lg:w-[2000px] h-[48vh] sm:h-[640px] pointer-events-none will-change-transform"
         >
-          <svg
-            viewBox="0 0 2200 680"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-full filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.16)]"
-          >
-            <g filter="url(#photorealisticCloudFilter)">
-              <circle cx="560" cy="420" r="260" fill="url(#realCloudWhite)" />
-              <circle cx="860" cy="330" r="280" fill="url(#realCloudWhite)" />
-              <circle cx="1100" cy="260" r="300" fill="url(#realCloudWhite)" />
-              <circle cx="1380" cy="310" r="280" fill="url(#realCloudWhite)" />
-              <circle cx="1680" cy="400" r="260" fill="url(#realCloudWhite)" />
-              <circle cx="980" cy="180" r="200" fill="url(#realCloudWhite)" />
-              <circle cx="1220" cy="190" r="210" fill="url(#realCloudWhite)" />
-              <path
-                d="M 100,680 Q 400,480 800,420 Q 1100,300 1500,440 Q 1900,520 2200,680 Z"
-                fill="#ffffff"
-                fillOpacity="0.96"
-              />
-            </g>
-          </svg>
+          <img
+            src="/images/cloud-transition.webp"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="w-full h-full object-cover object-bottom opacity-90"
+          />
         </div>
 
-        {/* Wispy Horizontal Alpine Vapor Streams */}
+        {/* Soft Horizontal Mist Veil (zero blur-3xl filter cost on mobile) */}
         <div
           ref={cloudWispsRef}
-          className="absolute bottom-36 sm:bottom-56 left-0 right-0 h-48 pointer-events-none will-change-transform"
-        >
-          <div className="w-[160%] -ml-[30%] h-full bg-gradient-to-r from-transparent via-white/80 via-20% via-white/50 via-50% via-white/80 via-80% to-transparent blur-3xl" />
-        </div>
+          className="absolute bottom-24 sm:bottom-48 left-0 right-0 h-44 sm:h-56 pointer-events-none will-change-transform"
+          style={{
+            background:
+              "radial-gradient(ellipse 75% 55% at 50% 60%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.35) 55%, rgba(255,255,255,0) 100%)",
+          }}
+        />
 
-        {/* Volumetric White Cloud Deck (Scalloped Cloud Tops + Seamless Transition to #ece7df) */}
+        {/* Volumetric White Cloud Deck (Seamless Transition to #ece7df) */}
         <div
           ref={cloudBaseRef}
-          className="absolute bottom-0 left-0 right-0 h-[65vh] sm:h-[80vh] lg:h-[92vh] pointer-events-none will-change-transform"
+          className="absolute bottom-0 left-0 right-0 h-[82vh] sm:h-[88vh] lg:h-[94vh] pointer-events-none will-change-transform"
         >
-          {/* Billowing cloud-top humps passing through realistic turbulence */}
-          <div className="absolute top-0 left-0 right-0 h-44 overflow-hidden pointer-events-none">
-            <svg
-              viewBox="0 0 1600 240"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-full h-full"
-              preserveAspectRatio="none"
-            >
-              <g filter="url(#photorealisticCloudFilter)">
-                <path
-                  d="M 0,240 Q 140,80 320,130 Q 520,30 760,100 Q 1020,20 1280,90 Q 1480,40 1600,120 L 1600,240 L 0,240 Z"
-                  fill="#ffffff"
-                  fillOpacity="0.98"
-                />
-              </g>
-            </svg>
-          </div>
-
-          {/* Deep white cloud body that smoothly warms into #ece7df at bottom */}
-          <div className="absolute inset-0 top-20 bg-gradient-to-t from-[#ece7df] from-20% via-[#fbf9f5] via-60% to-white pointer-events-none" />
+          <img
+            src="/images/cloud-transition.webp"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="w-full h-48 sm:h-64 object-cover object-bottom"
+          />
+          <div className="absolute inset-0 top-24 sm:top-32 bg-gradient-to-t from-[#ece7df] from-25% via-[#fbf9f5]/95 via-65% to-transparent pointer-events-none" />
         </div>
       </div>
 
       {/* Center Hero Editorial Title + Subtitle */}
       <div
         ref={mainDisplayWrapperRef}
-        style={{
-          opacity: Math.max(0, 1 - logoScroll * 1.15),
-          transform: `translateY(${-logoScroll * 38}vh) scale(${1 - logoScroll * 0.25})`,
-          pointerEvents: logoScroll > 0.7 ? "none" : "auto",
-        }}
         className="relative z-20 my-auto flex flex-col items-center justify-center text-center px-6 will-change-transform"
       >
         <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.35em] text-[#c8a272] mb-3 drop-shadow">

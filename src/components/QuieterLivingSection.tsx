@@ -229,42 +229,47 @@ export function QuieterLivingSection({ onOpenCommission }: QuieterLivingProps) {
       }
 
       // =========================================================================
-      // TOP CLOUD TRANSITION: Parting alpine mist as section arrives
+      // TOP CLOUD TRANSITION: GPU-smooth parting mist as section arrives
       // =========================================================================
       if (cloudTransitionRef.current) {
+        const isMobile = window.innerWidth < 768;
+
         gsap.to(".section2-cloud-left", {
-          x: -240,
+          x: isMobile ? -90 : -240,
           opacity: 0,
-          ease: "none",
+          ease: "power1.out",
+          force3D: true,
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top 95%",
             end: "top 35%",
-            scrub: true,
+            scrub: 0.45,
           },
         });
 
         gsap.to(".section2-cloud-right", {
-          x: 240,
+          x: isMobile ? 90 : 240,
           opacity: 0,
-          ease: "none",
+          ease: "power1.out",
+          force3D: true,
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top 95%",
             end: "top 35%",
-            scrub: true,
+            scrub: 0.45,
           },
         });
 
         gsap.to(".section2-cloud-center", {
-          y: -120,
+          y: isMobile ? -60 : -120,
           opacity: 0,
-          ease: "none",
+          ease: "power1.out",
+          force3D: true,
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top 90%",
             end: "top 30%",
-            scrub: true,
+            scrub: 0.45,
           },
         });
       }
@@ -339,52 +344,41 @@ export function QuieterLivingSection({ onOpenCommission }: QuieterLivingProps) {
             ))}
           </div>
         </div>
-        {/* Top Cloud Mist Atmospheric Bridge - High-Intensity Photorealistic Clouds */}
+        {/* Top Cloud Mist Atmospheric Bridge - GPU-Composited Smooth Clouds */}
         <div
           ref={cloudTransitionRef}
-          className="absolute top-0 left-0 right-0 h-56 sm:h-72 lg:h-88 pointer-events-none overflow-hidden z-25"
+          className="absolute top-0 left-0 right-0 h-52 sm:h-72 lg:h-88 pointer-events-none overflow-hidden z-[25]"
         >
-          {/* Hidden SVG Cloud Filter */}
-          <svg className="absolute w-0 h-0 overflow-hidden pointer-events-none" aria-hidden="true">
-            <defs>
-              <filter id="section2CloudFilter" x="-20%" y="-20%" width="140%" height="140%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.016 0.024" numOctaves="4" seed="22" result="sec2Noise" />
-                <feDisplacementMap in="SourceGraphic" in2="sec2Noise" scale="65" xChannelSelector="R" yChannelSelector="G" result="sec2Displaced" />
-                <feGaussianBlur in="sec2Displaced" stdDeviation="4" result="sec2Soft" />
-              </filter>
-            </defs>
-          </svg>
-
           {/* Left Parting Cloud Cluster */}
-          <div className="section2-cloud-left absolute -top-16 -left-28 w-[600px] sm:w-[850px] lg:w-[1100px] h-[320px] will-change-transform">
-            <svg viewBox="0 0 1100 320" fill="none" className="w-full h-full filter drop-shadow-xl">
-              <g filter="url(#section2CloudFilter)">
-                <circle cx="280" cy="140" r="150" fill="#ffffff" fillOpacity="0.96" />
-                <circle cx="480" cy="110" r="160" fill="#ffffff" fillOpacity="0.94" />
-                <circle cx="680" cy="150" r="140" fill="#ffffff" fillOpacity="0.92" />
-                <circle cx="360" cy="60" r="130" fill="#ffffff" fillOpacity="0.98" />
-                <circle cx="560" cy="50" r="120" fill="#ffffff" fillOpacity="0.95" />
-                <path d="M 0,320 Q 200,160 500,150 Q 800,90 1000,240 L 1100,320 Z" fill="#ffffff" fillOpacity="0.9" />
-              </g>
-            </svg>
+          <div className="section2-cloud-left absolute -top-10 -left-[15vw] sm:-left-28 w-[90vw] sm:w-[850px] lg:w-[1100px] h-[200px] sm:h-[300px] will-change-transform">
+            <img
+              src="/images/cloud-transition.webp"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              className="w-full h-full object-cover object-bottom rotate-180 opacity-95"
+            />
           </div>
 
           {/* Right Parting Cloud Cluster */}
-          <div className="section2-cloud-right absolute -top-16 -right-28 w-[600px] sm:w-[850px] lg:w-[1100px] h-[320px] will-change-transform">
-            <svg viewBox="0 0 1100 320" fill="none" className="w-full h-full filter drop-shadow-xl">
-              <g filter="url(#section2CloudFilter)">
-                <circle cx="820" cy="140" r="150" fill="#ffffff" fillOpacity="0.96" />
-                <circle cx="620" cy="110" r="160" fill="#ffffff" fillOpacity="0.94" />
-                <circle cx="420" cy="150" r="140" fill="#ffffff" fillOpacity="0.92" />
-                <circle cx="740" cy="60" r="130" fill="#ffffff" fillOpacity="0.98" />
-                <circle cx="540" cy="50" r="120" fill="#ffffff" fillOpacity="0.95" />
-                <path d="M 1100,320 Q 900,160 600,150 Q 300,90 100,240 L 0,320 Z" fill="#ffffff" fillOpacity="0.9" />
-              </g>
-            </svg>
+          <div className="section2-cloud-right absolute -top-10 -right-[15vw] sm:-right-28 w-[90vw] sm:w-[850px] lg:w-[1100px] h-[200px] sm:h-[300px] will-change-transform">
+            <img
+              src="/images/cloud-transition.webp"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              className="w-full h-full object-cover object-bottom rotate-180 -scale-x-100 opacity-95"
+            />
           </div>
 
           {/* Center Dissolving Fog Wisp */}
-          <div className="section2-cloud-center absolute -top-12 left-1/2 -translate-x-1/2 w-[800px] sm:w-[1200px] lg:w-[1500px] h-[260px] bg-gradient-to-b from-white/90 via-white/50 to-transparent blur-3xl will-change-transform" />
+          <div
+            className="section2-cloud-center absolute -top-8 left-1/2 -translate-x-1/2 w-[140vw] sm:w-[1200px] lg:w-[1500px] h-[180px] sm:h-[260px] will-change-transform"
+            style={{
+              background:
+                "radial-gradient(ellipse 70% 65% at 50% 15%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.5) 55%, rgba(255,255,255,0) 100%)",
+            }}
+          />
         </div>
 
         {/* Top Header Row Matching Stillform Screenshot */}
