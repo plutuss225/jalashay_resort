@@ -17,7 +17,16 @@ export default function Introduction() {
     if (!video) return;
     video.defaultMuted = true;
     video.muted = true;
-    video.play().catch(() => {});
+
+    const tryPlay = () => {
+      video.play().catch(() => {});
+    };
+
+    tryPlay();
+    video.addEventListener("canplay", tryPlay);
+    return () => {
+      video.removeEventListener("canplay", tryPlay);
+    };
   }, []);
 
   return (
@@ -66,15 +75,16 @@ export default function Introduction() {
             <div className="relative aspect-[4/3] lg:aspect-[16/11] w-full overflow-hidden bg-[var(--color-sand)]">
               <video
                 ref={videoRef}
-                src="/images/hotels/jalashay-resort-lakeside-breeze.webm"
-                
                 muted
                 loop
                 playsInline
                 autoPlay
                 preload="auto"
                 className="h-full w-full object-cover"
-              />
+              >
+                <source src="/images/hotels/jalashay-resort-lakeside-breeze.webm" type="video/webm" />
+                <source src="/images/hotels/jalashay-resort-lakeside-breeze.mp4" type="video/mp4" />
+              </video>
             </div>
 
             {/* Floating secondary vignette with GSAP scroll parallax */}

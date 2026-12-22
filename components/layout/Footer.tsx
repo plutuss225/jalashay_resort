@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, Camera, Globe } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { contactInfo } from "@/data/navigation";
 import { useBooking } from "@/components/common/BookingContext";
 import { JalashayCrest } from "@/components/common/IntroSplash";
@@ -108,7 +108,18 @@ export default function Footer() {
                   aria-label="Jalashay Resort Facebook"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-gold)]/50 text-[#F8F6F0]/90 transition-colors hover:border-[var(--color-gold-light)] hover:bg-[var(--color-gold)] hover:text-white"
                 >
-                  <Globe className="h-4 w-4" strokeWidth={1.6} />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
                 </a>
                 <a
                   href={contactInfo.instagramUrl}
@@ -117,7 +128,20 @@ export default function Footer() {
                   aria-label="Jalashay Resort Instagram"
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-gold)]/50 text-[#F8F6F0]/90 transition-colors hover:border-[var(--color-gold-light)] hover:bg-[var(--color-gold)] hover:text-white"
                 >
-                  <Camera className="h-4 w-4" strokeWidth={1.6} />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
                 </a>
               </div>
             </div>

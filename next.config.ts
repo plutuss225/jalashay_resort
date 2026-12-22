@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    minimumCacheTTL: 2678400,
+  },
   turbopack: {
     rules: {
       "*.css": {

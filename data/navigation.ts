@@ -116,7 +116,7 @@ export const contactInfo = {
   phoneHref: "tel:+917378818818",
   whatsappUrl: "https://wa.me/917378818818?text=Hello%20Jalashay%20Resort%2C%20I%20would%20like%20to%20inquire%20about%20a%20stay.",
   email: "thejalashayresort@gmail.com",
-  instagramUrl: "https://www.instagram.com/jalashayexperiences?igsh=Y2t5ZmF3azJ6Nmpx",
-  facebookUrl: "https://www.facebook.com/people/Jalashay-Resort/61578448988796/",
+  instagramUrl: "https://www.instagram.com/jalashayresort?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61597298341709",
   hours: "Check-in 2:00 PM · Check-out 11:00 AM",
 };

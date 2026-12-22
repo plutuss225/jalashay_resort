@@ -36,10 +36,22 @@ function AutoPlayVideo({ src, className }: { src: string; className?: string }) 
       });
     };
 
-    tryPlay();
-    video.addEventListener("canplay", tryPlay);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          tryPlay();
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(video);
     return () => {
-      video.removeEventListener("canplay", tryPlay);
+      observer.disconnect();
     };
   }, [src]);
 
@@ -49,12 +61,10 @@ function AutoPlayVideo({ src, className }: { src: string; className?: string }) 
       muted
       loop
       playsInline
-      autoPlay
-      preload="auto"
+      preload="metadata"
       className={className}
     >
       <source src={src} type="video/mp4" />
-      <source src={src} type="video/quicktime" />
     </video>
   );
 }

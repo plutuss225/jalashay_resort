@@ -62,6 +62,7 @@ const REVIEWS: ReviewItem[] = [
       "The resort has a beautiful location and a pleasant overall ambience. The rooms were spacious, clean, and well-maintained, which made the stay comfortable in terms of accommodation. However, the experience was disappointing when it came to hospitality and service. The staff support was very poor, and the overall hospitality did not meet expectations. The food quality was also below average and needs significant improvement. It's unfortunate that despite having such a good location and property, the poor service, food quality, and lack of proper support affected the overall experience. Overall: Great location, good and spacious rooms, but very poor hospitality, food quality, and customer service. There is considerable scope for improvement.",
     name: "Prashant",
     initials: "PR",
+    
     occasion: "Google Review",
     rating: 5,
   },

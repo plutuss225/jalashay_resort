@@ -135,7 +135,7 @@ export const hotels: HotelItem[] = [
         caption: "Manicured Resort Lawns",
       },
       {
-        src: "/images/hero/lobby-reception.webp",
+        src: "/images/hero/intro-courtyard.jpg",
         alt: "Reception and arrival lounge at Jalashay Resort",
         caption: "Arrival & Reception",
       },
