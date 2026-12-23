@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -55,12 +55,19 @@ export default function CottageDetailPage({ cottage }: { cottage: HotelItem }) {
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
 
   const otherCottages = hotels.filter((h) => h.id !== cottage.id);
-  const heroTabs = cottage.gallery.slice(0, 4);
-  const activeHeroImage = heroTabs[selectedImageIdx] ?? {
-    src: cottage.image,
-    alt: cottage.alt,
-    caption: cottage.name,
-  };
+  const heroTabs = [
+    { src: cottage.image, alt: cottage.alt, caption: cottage.name },
+    ...cottage.gallery.filter((img) => img.src !== cottage.image),
+  ].slice(0, 4);
+  const activeHeroImage = heroTabs[selectedImageIdx] ?? heroTabs[0];
+
+  useEffect(() => {
+    if (heroTabs.length <= 1) return;
+    const timer = setInterval(() => {
+      setSelectedImageIdx((prev) => (prev + 1) % heroTabs.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [heroTabs.length]);
 
   return (
     <>
