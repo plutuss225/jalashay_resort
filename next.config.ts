@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
   images: {
     minimumCacheTTL: 2678400,
   },
+  async redirects() {
+    return [
+      { source: "/jal-kunj", destination: "/jal_kunj", permanent: true },
+      { source: "/jal-vatika", destination: "/jal_vatika", permanent: true },
+      { source: "/jal-niwas", destination: "/jal_niwas", permanent: true },
+      { source: "/jal-vihar", destination: "/jal_vihar", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

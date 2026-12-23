@@ -197,7 +197,7 @@ export const hotels: HotelItem[] = [
     ],
     image: "/images/hotels/jal-niwas.jpeg",
     alt: "Exterior view of Jal Niwas family cottage at Jalashay Resort, Panshet",
-    href: "/jal-niwas",
+    href: "/jal_niwas",
   },
   {
     id: "jal-vihar",

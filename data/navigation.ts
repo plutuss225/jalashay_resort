@@ -85,7 +85,7 @@ export const navigationItems: NavItem[] = [
   },
   {
     label: "Gallery",
-    href: "#gallery",
+    href: "/gallery",
   },
 ];
 
