@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { LUXURY_EASE } from "@/lib/animations";
 
@@ -75,30 +76,32 @@ export default function PoolsSection() {
               }}
               className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[var(--color-sand)]"
             >
-              <Image
-                src={item.image}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              {/* Dark bottom scrim for crisp white typography */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/22 to-transparent"
-              />
+              <Link href="/gallery" className="block h-full w-full">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                {/* Dark bottom scrim for crisp white typography */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/22 to-transparent"
+                />
 
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 text-white">
-                <span className="block text-[0.65rem] font-medium uppercase tracking-[0.22em] text-[var(--color-gold-light)]">
-                  {item.eyebrow}
-                </span>
-                <h3 className="mt-2 font-display text-[clamp(1.75rem,2.4vw,2.2rem)] leading-tight font-normal text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm font-light text-white/85">
-                  {item.description}
-                </p>
-              </div>
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 text-white">
+                  <span className="block text-[0.65rem] font-medium uppercase tracking-[0.22em] text-[var(--color-gold-light)]">
+                    {item.eyebrow}
+                  </span>
+                  <h3 className="mt-2 font-display text-[clamp(1.75rem,2.4vw,2.2rem)] leading-tight font-normal text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm font-light text-white/85">
+                    {item.description}
+                  </p>
+                </div>
+              </Link>
             </motion.article>
           ))}
         </div>

@@ -194,10 +194,6 @@ export const practicalAmenities = [
     detail: "Round-the-clock on-property security and CCTV coverage for complete peace of mind.",
   },
   {
-    title: "Wi-Fi & Mobile Signal",
-    detail: "Wi-Fi available on property. Jio & Vi work well; Airtel signal is weak.",
-  },
-  {
     title: "Policies & Timings",
     detail: "Check-in 2:00 PM (early check-in subject to availability) · Check-out 11:00 AM · 50% advance; no refunds (postpone up to 6 months).",
   },
