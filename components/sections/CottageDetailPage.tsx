@@ -1,17 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowUpRight,
   Baby,
   BedDouble,
   Bike,
-  ChevronLeft,
-  ChevronRight,
   Coffee,
   Eye,
   PawPrint,
@@ -19,14 +16,12 @@ import {
   Trees,
   Waves,
   Wifi,
-  X,
 } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/common/BackToTop";
 import { hotels, type CottageAmenity, type HotelItem } from "@/data/hotels";
 import { contactInfo } from "@/data/navigation";
-import { LUXURY_EASE } from "@/lib/animations";
 import { useBooking } from "@/components/common/BookingContext";
 
 function AmenityIcon({ type }: { type: CottageAmenity["icon"] }) {
@@ -57,32 +52,15 @@ function AmenityIcon({ type }: { type: CottageAmenity["icon"] }) {
 
 export default function CottageDetailPage({ cottage }: { cottage: HotelItem }) {
   const { openBooking } = useBooking();
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [selectedImageIdx, setSelectedImageIdx] = useState(0);
 
   const otherCottages = hotels.filter((h) => h.id !== cottage.id);
-
-  useEffect(() => {
-    if (lightboxIdx === null) return;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxIdx(null);
-      if (e.key === "ArrowRight") {
-        setLightboxIdx((p) => (p === null ? null : (p + 1) % cottage.gallery.length));
-      }
-      if (e.key === "ArrowLeft") {
-        setLightboxIdx((p) =>
-          p === null ? null : (p - 1 + cottage.gallery.length) % cottage.gallery.length
-        );
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [lightboxIdx, cottage.gallery.length]);
-
-  const activePhoto = lightboxIdx !== null ? cottage.gallery[lightboxIdx] : null;
+  const heroTabs = cottage.gallery.slice(0, 4);
+  const activeHeroImage = heroTabs[selectedImageIdx] ?? {
+    src: cottage.image,
+    alt: cottage.alt,
+    caption: cottage.name,
+  };
 
   return (
     <>
@@ -90,30 +68,70 @@ export default function CottageDetailPage({ cottage }: { cottage: HotelItem }) {
 
       <main className="bg-[var(--color-ivory)] pt-[var(--header-height)]">
         {/* Top Cottage Hero Image Banner */}
-        <section className="relative h-[50vh] min-h-[360px] max-h-[560px] w-full overflow-hidden bg-[var(--color-charcoal)]">
+        <section className="relative h-[72vh] min-h-[500px] max-h-[780px] w-full overflow-hidden bg-[var(--color-charcoal)]">
           <Image
-            src={cottage.image}
-            alt={cottage.alt}
+            src={activeHeroImage.src}
+            alt={activeHeroImage.alt}
             fill
             priority
+            quality={95}
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[center_40%] transition-opacity duration-300"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/28 to-black/20" />
           <div className="editorial-container relative z-10 flex h-full flex-col justify-end pb-10 sm:pb-14 text-white">
-            <Link
-              href="/#hotels"
-              className="mb-4 inline-flex w-fit items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-white/85 transition-colors hover:text-[var(--color-gold-light)]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>All Cottages</span>
-            </Link>
-            <span className="text-[0.68rem] uppercase tracking-[0.26em] text-[var(--color-gold-light)]">
-              {cottage.category} · {cottage.highlight}
-            </span>
-            <h1 className="mt-2 font-display text-[clamp(2.5rem,5.5vw,4.4rem)] leading-[1.04] font-normal text-white">
-              {cottage.name}
-            </h1>
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <Link
+                  href="/#hotels"
+                  className="mb-4 inline-flex w-fit items-center gap-2 text-[0.7rem] uppercase tracking-[0.22em] text-white/85 transition-colors hover:text-[var(--color-gold-light)]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <span>All Cottages</span>
+                </Link>
+                <span className="block text-[0.68rem] uppercase tracking-[0.26em] text-[var(--color-gold-light)]">
+                  {cottage.category} · {cottage.highlight}
+                </span>
+                <h1 className="mt-2 font-display text-[clamp(2.5rem,5.5vw,4.4rem)] leading-[1.04] font-normal text-white">
+                  {cottage.name}
+                </h1>
+              </div>
+
+              {heroTabs.length > 0 && (
+                <div
+                  className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-black/45 p-2 backdrop-blur-md shadow-xl sm:gap-3"
+                  role="tablist"
+                  aria-label="Cottage image tabs"
+                >
+                  {heroTabs.map((img, idx) => {
+                    const isActive = idx === selectedImageIdx;
+                    return (
+                      <button
+                        key={img.src + idx}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={img.caption || `View image ${idx + 1}`}
+                        onClick={() => setSelectedImageIdx(idx)}
+                        className={`relative h-16 w-24 sm:h-20 sm:w-28 overflow-hidden rounded-lg border-2 transition-all cursor-pointer ${
+                          isActive
+                            ? "border-[var(--color-gold-light)] ring-2 ring-[var(--color-gold-light)]/60 scale-105 opacity-100 shadow-lg"
+                            : "border-white/50 opacity-90 hover:opacity-100 hover:border-white"
+                        }`}
+                      >
+                        <Image
+                          src={img.src}
+                          alt={img.alt}
+                          fill
+                          sizes="112px"
+                          className="object-cover"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
         </section>
 
@@ -344,45 +362,6 @@ export default function CottageDetailPage({ cottage }: { cottage: HotelItem }) {
           </div>
         </section>
 
-        {/* Room Details Gallery (2-column rounded grid matching screenshot) */}
-        <section className="editorial-container py-16 md:py-22">
-          <div className="text-center">
-            <h2 className="font-display text-3xl sm:text-[2.4rem] text-[var(--color-charcoal)]">
-              Room Details Gallery
-            </h2>
-            <p className="mt-2 text-sm text-[var(--color-muted)]">
-              Click any photograph to view in full screen
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6">
-            {cottage.gallery.map((img, idx) => (
-              <motion.button
-                key={img.src + idx}
-                type="button"
-                onClick={() => setLightboxIdx(idx)}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.7, delay: (idx % 2) * 0.08, ease: LUXURY_EASE }}
-                className="image-zoom-frame group relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[var(--color-sand)] text-left cursor-pointer"
-              >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-400 group-hover:opacity-100" />
-                <span className="absolute bottom-4 left-5 text-sm font-medium text-white opacity-0 transition-opacity duration-400 group-hover:opacity-100">
-                  {img.caption}
-                </span>
-              </motion.button>
-            ))}
-          </div>
-        </section>
-
         {/* Explore Other Cottages */}
         <section className="border-t border-[var(--color-border)] bg-[var(--color-sand-light)] py-16">
           <div className="editorial-container">
@@ -432,74 +411,6 @@ export default function CottageDetailPage({ cottage }: { cottage: HotelItem }) {
 
       <Footer />
       <BackToTop />
-
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {activePhoto && lightboxIdx !== null && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxIdx(null)}
-            className="lightbox-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-black/88 p-4 md:p-10"
-          >
-            <button
-              type="button"
-              onClick={() => setLightboxIdx(null)}
-              aria-label="Close lightbox"
-              className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white hover:border-[var(--color-gold-light)] cursor-pointer"
-            >
-              <X className="h-5 w-5" strokeWidth={1.5} />
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setLightboxIdx(
-                  (lightboxIdx - 1 + cottage.gallery.length) % cottage.gallery.length
-                );
-              }}
-              aria-label="Previous image"
-              className="absolute left-4 md:left-8 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white hover:border-[var(--color-gold-light)] cursor-pointer"
-            >
-              <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setLightboxIdx((lightboxIdx + 1) % cottage.gallery.length);
-              }}
-              aria-label="Next image"
-              className="absolute right-4 md:right-8 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white hover:border-[var(--color-gold-light)] cursor-pointer"
-            >
-              <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
-            </button>
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
-                <Image
-                  src={activePhoto.src}
-                  alt={activePhoto.alt}
-                  fill
-                  sizes="92vw"
-                  className="object-contain"
-                />
-              </div>
-              <div className="mt-4 flex items-center justify-between text-white">
-                <p className="font-display text-xl">{activePhoto.caption}</p>
-                <span className="text-xs text-white/60">
-                  {lightboxIdx + 1} / {cottage.gallery.length}
-                </span>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 }
