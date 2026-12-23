@@ -14,7 +14,7 @@ export default function SpaSection() {
   return (
     <section
       id="spa"
-      className="relative flex min-h-[78vh] w-full items-center overflow-hidden bg-[var(--color-charcoal)] py-24 md:py-28"
+      className="relative flex min-h-[78vh] w-full items-center overflow-clip bg-[var(--color-charcoal)] py-16 md:py-24"
     >
       {/* Full-width background with subtle scroll parallax */}
       <div ref={imageRef} className="absolute -inset-y-12 inset-x-0">
@@ -66,18 +66,10 @@ export default function SpaSection() {
 
           {/* Right Amenities Grid */}
           <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {practicalAmenities.map((item, idx) => (
-              <motion.div
+            {practicalAmenities.map((item) => (
+              <div
                 key={item.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.65,
-                  delay: idx * 0.05,
-                  ease: LUXURY_EASE,
-                }}
-                className="border border-white/15 bg-white/8 p-5 backdrop-blur-sm"
+                className="border border-white/15 bg-white/10 p-5 sm:bg-white/8 sm:backdrop-blur-sm"
               >
                 <div className="flex items-start gap-3">
                   <Check
@@ -93,7 +85,7 @@ export default function SpaSection() {
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

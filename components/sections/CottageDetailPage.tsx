@@ -99,7 +99,7 @@ export default function CottageDetailPage({ cottage }: { cottage: HotelItem }) {
 
               {heroTabs.length > 0 && (
                 <div
-                  className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-black/45 p-2 backdrop-blur-md shadow-xl sm:gap-3"
+                  className="flex flex-wrap items-center gap-2 rounded-xl border border-white/20 bg-black/45 p-1.5 backdrop-blur-md shadow-xl sm:gap-3 sm:p-2"
                   role="tablist"
                   aria-label="Cottage image tabs"
                 >
@@ -113,7 +113,7 @@ export default function CottageDetailPage({ cottage }: { cottage: HotelItem }) {
                         aria-selected={isActive}
                         aria-label={img.caption || `View image ${idx + 1}`}
                         onClick={() => setSelectedImageIdx(idx)}
-                        className={`relative h-16 w-24 sm:h-20 sm:w-28 overflow-hidden rounded-lg border-2 transition-all cursor-pointer ${
+                        className={`relative h-12 w-16 sm:h-20 sm:w-28 overflow-hidden rounded-lg border-2 transition-all cursor-pointer ${
                           isActive
                             ? "border-[var(--color-gold-light)] ring-2 ring-[var(--color-gold-light)]/60 scale-105 opacity-100 shadow-lg"
                             : "border-white/50 opacity-90 hover:opacity-100 hover:border-white"
