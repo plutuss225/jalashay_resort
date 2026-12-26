@@ -3,7 +3,7 @@
 import backwater from "@/assets/sliderImage/slider-3.webp";
 import aerial from "@/assets/outsideImages/lakeside-palms-canopy.webp";
 import yoga from "@/assets/outsideImages/020A6262.webp";
-import villa from "@/assets/wedding-lawn.webp";
+import villa from "@/assets/lawn-side-ceremony.webp";
 
 import Link from "next/link";
 import Image from "next/image";

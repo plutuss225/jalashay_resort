@@ -19,7 +19,7 @@ export default function GalleryPage() {
 
       {/* Gallery Grid */}
       <main className="max-w-7xl mx-auto px-6 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[250px]">
+        <div className="grid grid-cols-1 md:grid-cols-4 grid-flow-dense gap-4 auto-rows-[250px]">
           {galleryMedia.map((item, i) => {
             // Cycle through different spans to create a continuous mesh effect
             const patternIndex = i % 8;

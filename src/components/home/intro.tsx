@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useScrollY } from "@/hooks/use-scroll-y";
 import Image from "next/image";
 import villa from "@/assets/sliderImage/slider-5.webp";
-import backwater from "@/assets/wedding-lawn.webp";
+import lakesideCelebration from "@/assets/lakeside-celebration-deck.webp";
 
 export function Intro() {
   const [showMore, setShowMore] = useState(false);
@@ -67,8 +67,8 @@ export function Intro() {
           style={{ transform: `translate3d(0, ${y * -0.06}px, 0)` }}
         >
           <Image
-            src={backwater}
-            alt="Jalashay Resort Lakeside"
+            src={lakesideCelebration}
+            alt="Lakeside Celebration Setup at Jalashay Resort"
             fill
             sizes="(max-width: 1024px) 100vw, 25vw"
             className="object-cover scale-110"
