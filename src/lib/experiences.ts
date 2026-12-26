@@ -1,9 +1,9 @@
 import backwater from "@/assets/sliderImage/slider-5.webp";
 import aerial from "@/assets/outsideImages/020A6056.webp";
 import yoga from "@/assets/outsideImages/020A6238.webp";
-import villa from "@/assets/wedding-lawn.webp";
+import villa from "@/assets/lawn-side-ceremony.webp";
 
-import diningJpg from "@/assets/dining.jpg";
+import diningJpg from "@/assets/food_Image.jpg";
 import image020A6170Webp from "@/assets/jalashay-resort-room-vista.webp";
 
 export interface ExperienceData {
