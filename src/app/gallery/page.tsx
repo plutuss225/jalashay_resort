@@ -1,7 +1,4 @@
-import Link from "next/link";
-import Image from "next/image";
-import { galleryMedia } from "@/lib/gallery-media";
-import { LazyVideo } from "@/components/ui/lazy-video";
+import { GalleryGrid } from "@/components/gallery/gallery-grid";
 
 export default function GalleryPage() {
   return (
@@ -19,45 +16,7 @@ export default function GalleryPage() {
 
       {/* Gallery Grid */}
       <main className="max-w-7xl mx-auto px-6 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-4 grid-flow-dense gap-4 auto-rows-[250px]">
-          {galleryMedia.map((item, i) => {
-            // Cycle through different spans to create a continuous mesh effect
-            const patternIndex = i % 8;
-            let gridSpanClass = "md:col-span-1 md:row-span-1";
-            if (patternIndex === 0) gridSpanClass = "md:col-span-2 md:row-span-2"; // large square
-            else if (patternIndex === 2) gridSpanClass = "md:col-span-1 md:row-span-2"; // tall
-            else if (patternIndex === 5) gridSpanClass = "md:col-span-2 md:row-span-1"; // wide
-
-            return (
-              <div
-                key={i}
-                className={`overflow-hidden rounded-2xl relative group shadow-sm bg-secondary/30 ${gridSpanClass}`}
-              >
-                {item.type === "video" ? (
-                  <LazyVideo
-                    src={item.src}
-                    alt={item.alt}
-                    className="group-hover:scale-105 transition-transform duration-700"
-                  />
-                ) : (
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                )}
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 z-10 pointer-events-none">
-                  <span className="text-white text-xs uppercase tracking-widest font-medium">
-                    {item.alt}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <GalleryGrid />
       </main>
 
       {/* Footer */}
