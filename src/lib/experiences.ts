@@ -3,9 +3,6 @@ import aerial from "@/assets/outsideImages/020A6056.webp";
 import yoga from "@/assets/outsideImages/020A6238.webp";
 import villa from "@/assets/lawn-side-ceremony.webp";
 
-import diningJpg from "@/assets/food_Image.jpg";
-import image020A6170Webp from "@/assets/jalashay-resort-room-vista.webp";
-
 export interface ExperienceData {
   slug: string;
   title: string;
@@ -30,7 +27,11 @@ export const experiencesData: Record<string, ExperienceData> = {
       "High tea and custom beverage service served directly on the deck between 5:30 PM and 6:30 PM.",
       "Comfortable modular lounge seating with warm wind protection.",
     ],
-    gallery: [backwater, image020A6170Webp],
+    gallery: [
+      "/lakeside view/lakeside1.webp",
+      "/lakeside view/lakeside3.avif",
+      "/lakeside view/lakeside2.avif",
+    ],
   },
   "lakeside-palms-canopy": {
     slug: "lakeside-palms-canopy",
@@ -44,7 +45,11 @@ export const experiencesData: Record<string, ExperienceData> = {
       "Perfect for early morning jogs or peaceful late-night reflection under lighting.",
       "Direct sights of local lake birds, egrets and peaceful water lilies.",
     ],
-    gallery: [aerial, image020A6170Webp, backwater],
+    gallery: [
+      "/lakeside view/lakeside4.avif",
+      "/lakeside view/lakeside5.avif",
+      "/lakeside view/lakeside6.avif",
+    ],
   },
   "cozy-garden-sit-out": {
     slug: "cozy-garden-sit-out",
@@ -58,7 +63,11 @@ export const experiencesData: Record<string, ExperienceData> = {
       "Ideal for catching up on a book, private conversations, or board games.",
       "Surrounded by local flora including jasmine, frangipani, and hibiscus.",
     ],
-    gallery: [yoga, image020A6170Webp, backwater],
+    gallery: [
+      "/lakeside view/lakeside9.avif",
+      "/lakeside view/lakeside10.avif",
+      "/lakeside view/lakeside12.avif",
+    ],
   },
   "lawn-side-ceremony": {
     slug: "lawn-side-ceremony",
@@ -72,6 +81,10 @@ export const experiencesData: Record<string, ExperienceData> = {
       "Direct road/resort access for event decorators and heavy setups.",
       "Stunning sunset photography potential with the water directly behind your altar.",
     ],
-    gallery: [villa, diningJpg, backwater],
+    gallery: [
+      "/resort ceremony/ceremony1.avif",
+      "/resort ceremony/ceremony6.avif",
+      "/resort ceremony/ceremony10.avif",
+    ],
   },
 };
