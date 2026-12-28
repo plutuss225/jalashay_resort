@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useScrollY } from "@/hooks/use-scroll-y";
 import Image from "next/image";
-import villa from "@/assets/sliderImage/slider-5.webp";
+import villa from "@/assets/home_images/resort-home-9.webp";
 import lakesideCelebration from "@/assets/lakeside-celebration-deck.webp";
 
 export function Intro() {
@@ -20,7 +20,7 @@ export function Intro() {
         >
           <Image
             src={villa}
-            alt="Jalashay Resort Overview"
+            alt="Lakeside Veranda and Lawn at Jalashay Resort"
             fill
             sizes="(max-width: 1024px) 100vw, 25vw"
             className="object-cover scale-110"

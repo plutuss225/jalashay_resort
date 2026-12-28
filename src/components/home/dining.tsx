@@ -1,7 +1,7 @@
 import Image from "next/image";
-import img1 from "@/assets/outsideImages/020A6512.jpg";
-import img2 from "@/assets/jalashay-resort-exterior-6391.jpg";
-import img3 from "@/assets/sliderImage/slider-5.webp";
+import img1 from "@/assets/outsideImages/020A6512.avif";
+import img2 from "@/assets/jalashay-resort-exterior-6391.avif";
+import img3 from "@/assets/jalashay-resort-drone-view-2.avif";
 
 export function Dining() {
   const items = [

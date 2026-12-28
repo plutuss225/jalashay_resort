@@ -8,8 +8,8 @@ import villa from "@/assets/lawn-side-ceremony.webp";
 import Link from "next/link";
 import Image from "next/image";
 
-import poolImg from "@/assets/outsideImages/020A6311.jpg";
-import diningImg from "@/assets/food_Image.jpg";
+import poolImg from "@/assets/outsideImages/020A6311.avif";
+import diningImg from "@/assets/food_Image.avif";
 import cinemaImg from "@/assets/open-air-cinema.webp";
 
 export function Experiences() {
