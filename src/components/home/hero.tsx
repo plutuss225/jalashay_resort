@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Play } from "lucide-react";
 import { LUXURY_EASE } from "@/lib/animations";
 import { smoothScrollTo } from "@/lib/utils";
 import { useBookingModal } from "@/context/BookingModalContext";
 
-const LINE_ONE = "Enchanted Land".split("");
-const LINE_TWO_PREFIX = "of".split("");
-const LINE_TWO_REST = "Blue and Green".split("");
+const LINE_ONE = "Where Nature".split("");
+const LINE_TWO_PREFIX = " ".split("");
+const LINE_TWO_REST = "Meets Comfort".split("");
 
 export default function Hero() {
   const { openBookingModal } = useBookingModal();
@@ -18,19 +17,28 @@ export default function Hero() {
       id="hero"
       className="sticky top-0 z-0 flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[var(--color-charcoal)]"
     >
-      {/* Background looping demo.mp4 */}
+      {/* Background looping intro_video.mp4 with instant loading poster */}
       <div className="absolute inset-0">
         <div className="animate-ken-burns relative h-full w-full will-change-transform">
+          <Image
+            src="/hero-loading-poster.jpg"
+            alt="Aerial view of Jalashay Resort at dusk"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
           <video
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
+            poster="/hero-loading-poster.jpg"
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover object-center"
           >
-            <source src="/DJI_20261119090002_0412_D (1).mp4" type="video/mp4" />
+            <source src="/intro_video.mp4" type="video/mp4" />
           </video>
         </div>
         {/* Subtle atmospheric scrim so white text & crest stay luminous and readable */}
@@ -52,7 +60,7 @@ export default function Hero() {
       {/* Centered Headline — scrolls naturally with the Hero into the next section */}
       <div className="relative z-10 mt-14 sm:mt-16 px-6 text-center">
         <h1
-          aria-label="Enchanted Land of Blue and Green"
+          aria-label="Where Nature Meets Comfort"
           className="font-display text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.2)]"
         >
           {/* Line 1: Enchanted Land */}

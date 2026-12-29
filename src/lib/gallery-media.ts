@@ -21,7 +21,6 @@ import room3 from "@/assets/roomImages/heritage-villa-interior-3.webp";
 import room4 from "@/assets/roomImages/heritage-villa-interior-4.webp";
 import roomImg1 from "@/assets/roomImages/JV_07938.webp";
 import roomImg3 from "@/assets/roomImages/JV_07995.avif";
-import roomImg4 from "@/assets/roomImages/JV_08023.webp";
 import roomImg5 from "@/assets/roomImages/JV_08050.webp";
 import roomImg6 from "@/assets/roomImages/JV_08056.avif";
 import roomImg7 from "@/assets/roomImages/JV_08059.avif";
@@ -36,7 +35,6 @@ import home2 from "@/assets/home_images/resort-home-2.webp";
 import home3 from "@/assets/home_images/resort-home-3.webp";
 import home4 from "@/assets/home_images/resort-home-4.webp";
 import home5 from "@/assets/home_images/resort-home-5.webp";
-import home6 from "@/assets/home_images/resort-home-6.webp";
 import home7 from "@/assets/home_images/resort-home-7.webp";
 import home8 from "@/assets/home_images/resort-home-8.webp";
 import home9 from "@/assets/home_images/resort-home-9.webp";
@@ -46,7 +44,6 @@ import outsidePalms from "@/assets/outsideImages/lakeside-palms-canopy.webp";
 import outside6239 from "@/assets/outsideImages/020A6239.webp";
 import outside6241 from "@/assets/outsideImages/020A6241.webp";
 import outside6244 from "@/assets/outsideImages/020A6244.webp";
-import outside6254 from "@/assets/outsideImages/020A6254.webp";
 import outside6311 from "@/assets/outsideImages/020A6311.avif";
 import outside6316 from "@/assets/outsideImages/020A6316.avif";
 import outside6329 from "@/assets/outsideImages/020A6329.avif";
@@ -103,7 +100,6 @@ export const galleryMedia: MediaItem[] = [
   { type: "video", src: "/jalashay-resort-heritage-architecture-tour.webm", alt: "Resort Architecture Tour", aspectRatio: "1280 / 720" },
   { type: "image", src: roomImg1, alt: "Resort Interior View" },
   { type: "image", src: roomImg3, alt: "Premium Resort Stay" },
-  { type: "image", src: roomImg4, alt: "Cottage Interior Vista" },
   { type: "image", src: roomImg5, alt: "Bedroom Setup" },
   { type: "image", src: outside6311, alt: "Infinity Pool and Sunset Hills" },
   { type: "image", src: outside6316, alt: "Poolside Terrace Dining Deck" },
@@ -124,12 +120,10 @@ export const galleryMedia: MediaItem[] = [
 
   { type: "video", src: "/jalashay-resort-tranquil-water-vista.webm", alt: "Tranquil Water Vista", aspectRatio: "960 / 540" },
   { type: "image", src: home5, alt: "Tall Palm Shore Path" },
-  { type: "image", src: home6, alt: "Waterfront Lounge Chairs" },
   { type: "image", src: home7, alt: "Evening Walkway Lanterns" },
   { type: "image", src: home8, alt: "Lounge Seating Corner" },
   { type: "image", src: home9, alt: "Cozy Garden Bench" },
   { type: "image", src: outside6244, alt: "Waterfront Lawn and Hills" },
-  { type: "image", src: outside6254, alt: "Main Pavilion Entrance" },
 
   { type: "video", src: "/jalashay-resort-drone-aerial-flight.webm", alt: "Resort Drone Aerial Flight", aspectRatio: "406 / 720" },
   { type: "image", src: outside6329, alt: "Upper Terrace Overlooking Panshet" },
