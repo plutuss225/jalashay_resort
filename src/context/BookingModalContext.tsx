@@ -328,7 +328,10 @@ Children: ${variables.children}`;
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-secondary/25 border border-border/50 px-3.5 py-2.5 text-[11px] text-muted-foreground space-y-1 leading-relaxed">
+                <div
+                  style={{ borderRadius: "12px" }}
+                  className="bg-secondary/25 border border-border/50 px-4 py-3 text-xs text-muted-foreground space-y-1.5 leading-relaxed"
+                >
                   <p><strong className="text-foreground/90 font-medium">Payment:</strong> 50% advance to confirm · Balance at check-in.</p>
                   <p><strong className="text-foreground/90 font-medium">Cancellation:</strong> No refunds · Postpone up to 6 months with prior notice.</p>
                   <p><strong className="text-foreground/90 font-medium">Timings &amp; Pets:</strong> Check-in 2:00 PM / Check-out 11:00 AM · Pets welcome (₹500/pet, excluding dining area).</p>
