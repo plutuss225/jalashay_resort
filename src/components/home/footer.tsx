@@ -40,7 +40,7 @@ export function Footer() {
                 <span>
                   Jalashay Resort,
                   <br />
-                  Near Panshet,<br /> Maharashtra 412107
+                  Near Panshet, Pune<br /> Maharashtra 412107
                 </span>
               </a>
               <div className="mt-3">
