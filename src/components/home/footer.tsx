@@ -7,8 +7,8 @@ export function Footer() {
   return (
     <footer id="contact" className="bg-primary text-primary-foreground pt-24 pb-10 px-6 lg:px-10">
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-12 pb-16 border-b border-white/15">
-          <div className="md:col-span-2">
+        <div className="grid md:grid-cols-4 gap-10 md:gap-12 pb-16 border-b border-white/15 text-center md:text-left">
+          <div className="md:col-span-2 flex flex-col items-center md:items-start">
             <div className="font-display text-4xl">
               <Image
                 src="/Jalashay_Logo.webp"
@@ -24,7 +24,7 @@ export function Footer() {
               and ~3 hrs from Mumbai — a world away from the city.
             </p>
           </div>
-          <div>
+          <div className="flex flex-col items-center md:items-start">
             <p className="text-[10px] uppercase tracking-[0.3em] text-[color:var(--gold)]">
               Find Us
             </p>
@@ -33,10 +33,10 @@ export function Footer() {
                 href="https://www.google.com/maps/search/?api=1&query=Jalashay+Resort,+Near+Panshet,+Maharashtra+412107"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-start gap-2 hover:text-white transition-colors group"
+                className="inline-flex flex-col items-center md:flex-row md:items-start gap-2 hover:text-white transition-colors group"
                 title="Open in Google Maps"
               >
-                <MapPin className="w-5 h-5 shrink-0 mt-0.5 text-[color:var(--gold)]" />
+                <MapPin className="w-5 h-5 shrink-0 md:mt-0.5 text-[color:var(--gold)]" />
                 <span>
                   Jalashay Resort,
                   <br />
@@ -55,7 +55,7 @@ export function Footer() {
               </div>
             </div>
           </div>
-          <div>
+          <div className="flex flex-col items-center md:items-start">
             <p className="text-[10px] uppercase tracking-[0.3em] text-[color:var(--gold)]">
               Reservations
             </p>
@@ -68,9 +68,9 @@ export function Footer() {
             </p>
           </div>
         </div>
-        <div className="pt-10 flex flex-col md:flex-row items-center justify-between text-xs text-primary-foreground/50 gap-4">
+        <div className="pt-10 flex flex-col md:flex-row items-center justify-between text-center md:text-left text-xs text-primary-foreground/50 gap-4">
           <span>© {new Date().getFullYear()} Jalashay Resort. All rights reserved.</span>
-          <div className="flex gap-8 uppercase tracking-[0.2em]">
+          <div className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-3 md:gap-8 uppercase tracking-[0.2em]">
             <a href="https://www.instagram.com/jalashayresort" target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--gold)]">
               Instagram
             </a>
