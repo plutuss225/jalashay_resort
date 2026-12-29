@@ -27,7 +27,6 @@ import roomImg6 from "@/assets/roomImages/JV_08056.avif";
 import roomImg7 from "@/assets/roomImages/JV_08059.avif";
 
 // Couple cottage images
-import cottageImg1 from "@/assets/couple-cottage-images/couple-cottage-interior-1.avif";
 import cottageImg2 from "@/assets/couple-cottage-images/couple-cottage-interior-2.avif";
 import cottageImg4 from "@/assets/couple-cottage-images/couple-cottage-interior-4.avif";
 
@@ -112,7 +111,6 @@ export const galleryMedia: MediaItem[] = [
   { type: "video", src: "/jalashay-resort-evening-celebrations.webm", alt: "Evening Lawn Celebrations", aspectRatio: "1280 / 720" },
   { type: "image", src: roomImg6, alt: "Resort Bedroom Styling" },
   { type: "image", src: roomImg7, alt: "Warm Cottage Lighting" },
-  { type: "image", src: cottageImg1, alt: "Couple Cottage Interior" },
   { type: "image", src: cottageImg2, alt: "Couple Cottage Bed Setup" },
   { type: "image", src: cottageImg4, alt: "Cottage Amenities" },
   { type: "image", src: outside6239, alt: "Lakeside Pavilion and Pergola Deck" },

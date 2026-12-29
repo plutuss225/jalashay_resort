@@ -20,7 +20,7 @@ export function Nav() {
     const on = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 40);
+          setScrolled(window.scrollY > window.innerHeight - 80);
           ticking = false;
         });
         ticking = true;
@@ -28,7 +28,7 @@ export function Nav() {
     };
     window.addEventListener("scroll", on, { passive: true });
     // Reset scroll state on mount/pathname change
-    setScrolled(window.scrollY > 40);
+    setScrolled(window.scrollY > window.innerHeight - 80);
     return () => window.removeEventListener("scroll", on);
   }, [isHome, pathname]);
 
@@ -54,8 +54,16 @@ export function Nav() {
     }
   };
 
+  const isVisible = !isHome || scrolled || menuOpen;
+
   return (
-    <header className="fixed top-4 inset-x-0 z-50 transition-all duration-500">
+    <header
+      className={`fixed top-4 inset-x-0 z-50 transition-all duration-500 ${
+        isVisible
+          ? "opacity-100 translate-y-0"
+          : "opacity-0 -translate-y-4 pointer-events-none"
+      }`}
+    >
       <div
         className={`max-w-6xl mx-auto flex items-center justify-between px-6 h-14 rounded-full transition-all duration-500 ${isLight || menuOpen ? "bg-background/90 backdrop-blur-md border border-border/60 shadow-[var(--shadow-soft)]" : "bg-background/20 backdrop-blur-sm border border-white/20"}`}
       >

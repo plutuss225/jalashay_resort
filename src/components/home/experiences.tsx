@@ -14,10 +14,10 @@ import cinemaImg from "@/assets/open-air-cinema.webp";
 
 export function Experiences() {
   const items = [
-    { t: "Lakeside Sunset Deck", cat: "Nature", img: backwater, slug: "lakeside-sunset-deck" },
-    { t: "Lakeside Palms Canopy", cat: "Nature", img: aerial, slug: "lakeside-palms-canopy" },
-    { t: "Cozy Garden Sit-out", cat: "Leisure", img: yoga, slug: "cozy-garden-sit-out" },
-    { t: "Lawn-side Ceremony", cat: "Celebrations", img: villa, slug: "lawn-side-ceremony" },
+    { t: "Lakeside Sunset Deck", cat: "Nature", video: "/experiances_videos/sunset.mp4", slug: "lakeside-sunset-deck" },
+    { t: "Lakeside Palms Canopy", cat: "Nature", video: "/experiances_videos/lakeside_view.mp4", slug: "lakeside-palms-canopy" },
+    { t: "Cozy Garden Sit-out", cat: "Leisure", video: "/experiances_videos/trees.mp4", slug: "cozy-garden-sit-out" },
+    { t: "Lawn-side Ceremony", cat: "Celebrations", video: "/experiances_videos/wedding.mp4", slug: "lawn-side-ceremony" },
   ];
   return (
     <section id="experiences" className="py-28 px-6 lg:px-10">
@@ -42,12 +42,15 @@ export function Experiences() {
               prefetch={false}
               className="group relative aspect-[3/4] overflow-hidden rounded-2xl cursor-pointer block"
             >
-              <Image
-                src={it.img}
-                alt={it.t}
-                fill
-                sizes="(max-width: 768px) 100vw, 25vw"
-                className="object-cover group-hover:scale-110 transition-transform duration-[1500ms]"
+              <video
+                src={it.video}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover group-hover:scale-110 transition-transform duration-[1500ms]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">

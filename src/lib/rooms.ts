@@ -35,7 +35,6 @@ export const roomsData: Record<string, RoomData> = {
     amenities: [
       "Private Balcony with Lake View",
       "King-size Posturepedic Bed",
-      "High-speed Wi-Fi",
       "Flat-screen TV with streaming",
       "Mini Bar & Gourmet Coffee Maker",
       "Air Conditioning with Climate Control",
@@ -47,6 +46,9 @@ export const roomsData: Record<string, RoomData> = {
       "/jalkunj/WhatsApp Image 2026-12-22 at 16.10.09.webp",
       "/jalkunj/WhatsApp Image 2026-12-22 at 16.10.09 (1).webp",
       "/jalkunj/WhatsApp Image 2026-12-22 at 16.10.09 (2).webp",
+      "/jalkunj/JV_08056.avif",
+      "/jalkunj/JV_08059.avif",
+      "/jalkunj/jalkunj-detail-1.webp",
     ],
   },
   "duplex": {
@@ -68,7 +70,6 @@ export const roomsData: Record<string, RoomData> = {
       "1 King-size Bed + 2 Single Beds (Duplex Loft)",
       "Private Lake-View Sitout / Balcony",
       "Modern Two-Level Loft Layout",
-      "High-speed Wi-Fi",
       "Air Conditioning",
       "Mini Bar & Electric Kettle",
       "Modern Enclosed Rain Shower",
@@ -101,7 +102,6 @@ export const roomsData: Record<string, RoomData> = {
       "Lake View Sitout & Living Area",
       "Comfortable Bedding for Up to 4 Adults",
       "Air Conditioning",
-      "High-speed Wi-Fi & Smart TV",
       "Electric Kettle & Tea/Coffee Setup",
       "Modern Bathroom with Rain Shower",
       "Premium Bath Amenities",
@@ -112,6 +112,9 @@ export const roomsData: Record<string, RoomData> = {
       "/jalnivas/WhatsApp Image 2026-12-22 at 16.07.44 (1).webp",
       "/jalnivas/WhatsApp Image 2026-12-22 at 16.07.44 (2).webp",
       "/jalnivas/WhatsApp Image 2026-12-22 at 16.07.44 (3).webp",
+      "/jalnivas/jalnivas-detail-2.jpg",
+      "/jalnivas/jalnivas-detail-3.jpg",
+      "/jalnivas/jalnivas-detail-6.jpg",
     ],
   },
   "suite": {
@@ -143,6 +146,9 @@ export const roomsData: Record<string, RoomData> = {
       "/jalvihar/jalavihar.webp",
       "/jalvihar/WhatsApp Image 2026-12-22 at 16.11.10.webp",
       "/jalvihar/WhatsApp Image 2026-12-22 at 16.11.10 (1).webp",
+      "/jalvihar/jalvihar-detail-1.webp",
+      "/jalvihar/jalvihar-detail-2.webp",
+      "/jalvihar/jalvihar-detail-5.jpg",
     ],
   },
 };

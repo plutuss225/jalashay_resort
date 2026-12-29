@@ -82,7 +82,26 @@ export default async function RoomPage({ params }: PageProps) {
           </h1>
         </div>
       </section>
-
+      
+      {/* Gallery Section */}
+      {data.gallery && data.gallery.length > 0 && (
+        <section className="border-t border-border/60 pt-10 pl-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {data.gallery.map((img, index) => (
+              <div key={index} className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-sm group">
+                <Image
+                  src={img}
+                  alt={`${data.name} detail gallery ${index + 1}`}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       {/* Content Details */}
       <main className="max-w-6xl mx-auto px-6 py-20">
         <div className="grid md:grid-cols-3 gap-12">
@@ -208,6 +227,10 @@ export default async function RoomPage({ params }: PageProps) {
                     </li>
                     <li className="flex gap-3">
                       <div className="w-1.5 h-1.5 rounded-full bg-[color:var(--gold)] mt-2 shrink-0" />
+                      <span><strong className="text-foreground font-medium">No Wi-Fi Available:</strong> Wi-Fi is not available in the cottages or resort premises.</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <div className="w-1.5 h-1.5 rounded-full bg-[color:var(--gold)] mt-2 shrink-0" />
                       <span>Tariffs are dynamic and subject to change; taxes as applicable.</span>
                     </li>
                   </ul>
@@ -219,26 +242,7 @@ export default async function RoomPage({ params }: PageProps) {
         {/* Day Package Section */}
         <DayPackage embedded />
 
-        {/* Gallery Section */}
-        {data.gallery && data.gallery.length > 0 && (
-          <section className="mt-20 border-t border-border/60 pt-16">
-            <h2 className="font-display text-3xl mb-10 text-center">Room Details Gallery</h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              {data.gallery.map((img, index) => (
-                <div key={index} className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-sm group">
-                  <Image
-                    src={img}
-                    alt={`${data.name} detail gallery ${index + 1}`}
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+
       </main>
 
       {/* Footer */}
