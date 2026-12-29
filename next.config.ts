@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["192.168.1.23"],
   compress: true, // Enables gzip compression for optimized assets
   reactStrictMode: true,
   images: {

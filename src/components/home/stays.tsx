@@ -13,7 +13,7 @@ export function Stays() {
       name: "Jal Kunj",
       category: "Couple Cottage",
       price: "₹6,499",
-      desc: "Sun–Thu Tariff · 2 adults",
+      desc: "Open All Week · 2 adults",
       img: room1,
       slug: "couple-cottage",
     },
@@ -21,7 +21,7 @@ export function Stays() {
       name: "Jal Vatika",
       category: "Duplex Cottage",
       price: "₹8,500",
-      desc: "Sun–Thu Tariff · 4 adults",
+      desc: "Open All Week · 4 adults",
       img: room2,
       slug: "duplex",
     },
@@ -29,7 +29,7 @@ export function Stays() {
       name: "Jal Niwas",
       category: "Family Cottage",
       price: "₹8,500",
-      desc: "Sun–Thu Tariff · Up to 4 adults",
+      desc: "Open All Week · Up to 4 adults",
       img: room3,
       slug: "family-room",
     },
@@ -37,7 +37,7 @@ export function Stays() {
       name: "Jal Vihar",
       category: "Suite Cottage",
       price: "₹9,000",
-      desc: "Sun–Thu Tariff · 2 adults",
+      desc: "Open All Week · 2 adults",
       img: room4,
       slug: "suite",
     },
@@ -96,10 +96,15 @@ export function Stays() {
                     {room.desc}
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-border flex items-baseline justify-between">
-                  <div className="text-xl font-semibold text-foreground">
-                    {room.price}{" "}
-                    <span className="text-xs font-light text-muted-foreground">+ Taxes</span>
+                <div className="mt-6 pt-4 border-t border-border flex items-end justify-between">
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-[0.14em] text-muted-foreground font-medium">
+                      Starting from
+                    </span>
+                    <div className="text-xl font-semibold text-foreground leading-tight mt-0.5">
+                      {room.price}{" "}
+                      <span className="text-xs font-light text-muted-foreground">+ Taxes</span>
+                    </div>
                   </div>
                   <Link
                     href={`/rooms/${room.slug}`}

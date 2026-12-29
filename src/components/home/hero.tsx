@@ -1,111 +1,184 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { LUXURY_EASE } from "@/lib/animations";
+import { smoothScrollTo } from "@/lib/utils";
 import { useBookingModal } from "@/context/BookingModalContext";
-import heroPoster from "@/assets/hero-poster.webp";
 
-const heroBgVideo = "/Website_01.mp4";
+const LINE_ONE = "Where Nature".split("");
+const LINE_TWO_PREFIX = " ".split("");
+const LINE_TWO_REST = "Meets Comfort".split("");
 
-export function Hero() {
+export default function Hero() {
   const { openBookingModal } = useBookingModal();
-  const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Load and autoplay hero video only for real interactive browsers (skip bots/crawlers & Save-Data)
-  useEffect(() => {
-    const video = videoRef.current;
-    const section = sectionRef.current;
-    if (!video || !section) return;
-
-    const ua = navigator.userAgent;
-    const isBot = /bot|crawl|spider|slurp|lighthouse|headless|bingpreview|facebookexternalhit|whatsapp/i.test(ua);
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const saveData = Boolean(conn?.saveData || conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g");
-
-    if (isBot || saveData) return;
-
-    let observer: IntersectionObserver | undefined;
-    const timer = window.setTimeout(() => {
-      if (!video.src) {
-        video.src = heroBgVideo;
-      }
-      video.muted = true;
-      video.play().catch(() => {});
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              video.play().catch(() => {});
-            } else {
-              video.pause();
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      observer.observe(section);
-    }, 150);
-
-    return () => {
-      window.clearTimeout(timer);
-      observer?.disconnect();
-    };
-  }, []);
-
   return (
-    <section ref={sectionRef} className="relative h-[100svh] overflow-hidden">
-      {/* ── Background ── */}
-      <div className="absolute inset-0 z-0 bg-black">
-        <video
-          ref={videoRef}
-          poster={heroPoster.src}
-          muted
-          loop
-          playsInline
-          webkit-playsinline="true"
-          controlsList="nodownload noplaybackrate nofullscreen"
-          disablePictureInPicture
-          disableRemotePlayback
-          preload="none"
-          className="w-full h-full object-cover pointer-events-none"
-          onError={(e) => console.error("Video failed to load:", e)}
-          suppressHydrationWarning
-        />
-        <div className="absolute inset-0 bg-black/45" />
-      </div>
-
-      {/* ── Content ── */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto flex flex-col justify-center px-8 lg:px-12 pt-20">
-        <p className="text-[color:var(--gold)] text-xs uppercase tracking-[0.4em] mb-6">
-          — Lakeside Luxury
-        </p>
-        <h1 className="font-display text-white text-6xl md:text-8xl lg:text-[9rem] leading-[0.95] text-balance max-w-5xl">
-          Jalashay <em className="italic">Resort</em>
-        </h1>
-        <p className="text-white/90 mt-8 max-w-lg text-lg font-light leading-relaxed">
-          A serene lakeside escape designed for grand weddings, intimate getaways and timeless
-          celebrations.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <button
-            onClick={() => openBookingModal("Stay")}
-            className="btn-gold hover:[&]:btn-gold-hover text-sm uppercase tracking-[0.2em]"
+    <section
+      id="hero"
+      className="sticky top-0 z-0 flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[var(--color-charcoal)]"
+    >
+      {/* Background looping intro_video.mp4 with instant loading poster */}
+      <div className="absolute inset-0">
+        <div className="animate-ken-burns relative h-full w-full will-change-transform">
+          <Image
+            src="/hero-loading-poster.jpg"
+            alt="Aerial view of Jalashay Resort at dusk"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/hero-loading-poster.jpg"
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           >
-            Reserve Your Stay
-          </button>
-          <a
-            href="#gallery"
-            className="rounded-full border border-white/60 text-white text-sm uppercase tracking-[0.2em] px-7 py-[0.85rem] font-medium hover:bg-white/10 transition"
-          >
-            Explore Gallery
-          </a>
+            <source src="/intro_video.mp4" type="video/mp4" />
+          </video>
         </div>
+        {/* Subtle atmospheric scrim so white text & crest stay luminous and readable */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/42 via-black/22 to-black/48" />
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-white/70 text-[10px] uppercase tracking-[0.4em]">
-        Est. 2014
+      {/* Top-Center Crest Logo */}
+      <div className="absolute top-10 sm:top-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-white">
+        <Image
+          src="/jalashay-hero-logo.png"
+          alt="Jalashay Resort"
+          width={112}
+          height={112}
+          priority
+          className="h-24 w-24 sm:h-28 sm:w-28 object-contain drop-shadow-[0_2px_14px_rgba(0,0,0,0.22)]"
+        />
       </div>
+
+      {/* Centered Headline — scrolls naturally with the Hero into the next section */}
+      <div className="relative z-10 mt-14 sm:mt-16 px-6 text-center">
+        <h1
+          aria-label="Where Nature Meets Comfort"
+          className="font-display text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.2)]"
+        >
+          {/* Line 1: Enchanted Land */}
+          <span className={"fontSerifDisplay flex flex-wrap items-center justify-center overflow-hidden py-1"}>
+            {LINE_ONE.map((char, idx) => (
+              <motion.span
+                key={`hl1-${idx}`}
+                initial={{
+                  opacity: 0,
+                  y: idx % 2 === 0 ? 24 : 36,
+                  rotate: idx % 2 === 0 ? -4 : 4,
+                  filter: "blur(4px)",
+                }}
+                animate={{
+                  opacity: 1,
+                  y: [idx % 2 === 0 ? 20 : 28, -6, 1, 0],
+                  rotate: [idx % 2 === 0 ? -3 : 3, 1, 0],
+                  filter: "blur(0px)",
+                }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.9 + idx * 0.04,
+                  ease: LUXURY_EASE,
+                }}
+                className="inline-block whitespace-pre text-[clamp(2.5rem,6.6vw,5.2rem)] leading-[1.04] font-normal tracking-[-0.015em]"
+              >
+                {char === " " ? "\u00A0" : char}
+              </motion.span>
+            ))}
+          </span>
+
+          {/* Line 2: of Blue and Green */}
+          <span className="flex flex-wrap items-baseline justify-center overflow-hidden py-1">
+            <span className="inline-flex items-baseline mr-2 sm:mr-3">
+              {LINE_TWO_PREFIX.map((char, idx) => (
+                <motion.span
+                  key={`hl2p-${idx}`}
+                  initial={{
+                    opacity: 0,
+                    y: 22,
+                    rotate: -3,
+                    filter: "blur(4px)",
+                  }}
+                  animate={{
+                    opacity: 0.95,
+                    y: [18, -5, 0],
+                    rotate: [-2, 0],
+                    filter: "blur(0px)",
+                  }}
+                  transition={{
+                    duration: 0.8,
+                    delay: 1.48 + idx * 0.045,
+                    ease: LUXURY_EASE,
+                  }}
+                  className="italic inline-block text-[clamp(1.5rem,3.8vw,3rem)] leading-[1.04] font-light"
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </span>
+
+            <span className="inline-flex items-baseline">
+              {LINE_TWO_REST.map((char, idx) => (
+                <motion.span
+                  key={`hl2r-${idx}`}
+                  initial={{
+                    opacity: 0,
+                    y: idx % 2 === 0 ? 24 : 36,
+                    rotate: idx % 2 === 0 ? -4 : 4,
+                    filter: "blur(4px)",
+                  }}
+                  animate={{
+                    opacity: 1,
+                    y: [idx % 2 === 0 ? 20 : 28, -6, 1, 0],
+                    rotate: [idx % 2 === 0 ? -3 : 3, 1, 0],
+                    filter: "blur(0px)",
+                  }}
+                  transition={{
+                    duration: 0.85,
+                    delay: 1.58 + idx * 0.04,
+                    ease: LUXURY_EASE,
+                  }}
+                  className="inline-block whitespace-pre text-[clamp(2.5rem,6.6vw,5.2rem)] leading-[1.04] font-normal tracking-[-0.015em]"
+                >
+                  {char === " " ? "\u00A0" : char}
+                </motion.span>
+              ))}
+            </span>
+          </span>
+        </h1>
+
+        {/* Book Now button */}
+        <motion.button
+          type="button"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.1, duration: 0.8 }}
+          onClick={() => openBookingModal()}
+          aria-label="Book your stay"
+          className="mx-auto mt-6 inline-flex items-center justify-center rounded-full border border-white/45 bg-white/10 px-7 py-3 text-xs tracking-[0.22em] uppercase text-white backdrop-blur-xs transition-all duration-300 hover:bg-white hover:text-[var(--color-charcoal)] cursor-pointer"
+        >
+          Book Now
+        </motion.button>
+      </div>
+
+      {/* Bottom vertical dotted scroll cue */}
+      <button
+        type="button"
+        onClick={() => smoothScrollTo("introduction")}
+        aria-label="Scroll down"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center cursor-pointer"
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-white mb-1" />
+        <span className="h-16 w-[1px] border-l border-dotted border-white/75" />
+        <span className="relative -mb-14 flex h-28 w-28 items-start justify-center rounded-full border border-white/30 bg-white/12 backdrop-blur-[2px]">
+          <span className="mt-5 h-7 w-7 rounded-full bg-white shadow-[0_0_24px_rgba(255,255,255,0.55)]" />
+        </span>
+      </button>
     </section>
   );
 }

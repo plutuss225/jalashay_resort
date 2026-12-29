@@ -18,22 +18,24 @@ export default function Page() {
   return (
     <main className="bg-background">
       <Hero />
-      <Intro />
-      <ParallaxBand
-        image={backwater}
-        kicker="— A Place Apart"
-        title="Silence, at last."
-        sub="Twelve acres by the lake. No cars. No clocks."
-      />
-      <Stays />
-      <Experiences />
-      {/* <Itinerary /> */}
-      <Dining />
-      {/* <Amenities /> */}
-      <Gallery />
-      <Testimonials />
-      <CTA />
-      <Footer />
+      <div className="relative z-10 bg-background">
+        <Gallery />
+        <Intro />
+        <ParallaxBand
+          image={backwater}
+          kicker="— A Place Apart"
+          title="Silence, at last."
+          sub="Twelve acres by the lake. No cars. No clocks."
+        />
+        <Stays />
+        <Experiences />
+        {/* <Itinerary /> */}
+        <Dining />
+        {/* <Amenities /> */}
+        <Testimonials />
+        <CTA />
+        <Footer />
+      </div>
     </main>
   );
 }

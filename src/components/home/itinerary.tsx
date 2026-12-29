@@ -2,16 +2,16 @@ import React from "react";
 import Image from "next/image";
 
 import arrivalImg from "@/assets/hotel-lobby-reception.webp";
-import poolImg from "@/assets/outsideImages/020A6311.jpg";
-import sunsetImg from "@/assets/outsideImages/020A6455.jpg";
+import poolImg from "@/assets/outsideImages/020A6311.avif";
+import sunsetImg from "@/assets/outsideImages/020A6455.webp";
 import teaImg from "@/assets/highTea.webp";
 import aartiImg from "@/assets/home_images/resort-home-7.webp";
-import foodImage from "@/assets/food_Image.jpg";
+import foodImage from "@/assets/food_Image.avif";
 import cinemaImg from "@/assets/open-air-cinema.webp";
-import bonfireImg from "@/assets/outsideImages/020A6524.jpg";
-import trekImg from "@/assets/jalashay-resort-drone-view-1.jpeg";
+import bonfireImg from "@/assets/outsideImages/020A6524.avif";
+import trekImg from "@/assets/jalashay-resort-drone-view-1.avif";
 import karaokeImg from "@/assets/karaoke-club.webp";
-import breakfastImg from "@/assets/jalashay-resort-exterior-6320.jpg";
+import breakfastImg from "@/assets/jalashay-resort-exterior-6320.avif";
 
 const schedule = [
   { time: "2:00 PM", event: "Arrival & check-in", sub: "Early check-in subject to availability", image: arrivalImg },

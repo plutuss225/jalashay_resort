@@ -82,7 +82,26 @@ export default async function RoomPage({ params }: PageProps) {
           </h1>
         </div>
       </section>
-
+      
+      {/* Gallery Section */}
+      {data.gallery && data.gallery.length > 0 && (
+        <section className="border-t border-border/60 pt-10 pl-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {data.gallery.map((img, index) => (
+              <div key={index} className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-sm group">
+                <Image
+                  src={img}
+                  alt={`${data.name} detail gallery ${index + 1}`}
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       {/* Content Details */}
       <main className="max-w-6xl mx-auto px-6 py-20">
         <div className="grid md:grid-cols-3 gap-12">
@@ -140,33 +159,59 @@ export default async function RoomPage({ params }: PageProps) {
           </div>
             
           <div className="mt-8">
-            <div className="overflow-x-auto bg-card rounded-2xl border border-border/50 shadow-sm">
-                <table className="w-full text-left text-sm whitespace-nowrap">
-                  <thead>
-                    <tr className="border-b border-border/50 bg-secondary/50 text-muted-foreground">
-                      <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs">Cottage</th>
-                      <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs">Occupancy</th>
-                      <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs text-right">Sun–Thu</th>
-                      <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs text-right">Friday</th>
-                      <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs text-right">Saturday</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border/30">
-                    <tr className="hover:bg-secondary/30 transition-colors">
-                      <td className="py-5 px-6 text-foreground font-medium text-base">
-                        {data.name}
-                        <span className="text-xs text-muted-foreground font-normal ml-2 tracking-wider uppercase">
-                          {data.category}
-                        </span>
-                      </td>
-                      <td className="py-5 px-6 text-muted-foreground text-sm">{data.occupancy}</td>
-                      <td className="py-5 px-6 text-foreground text-right text-base">{data.sunThuPrice}</td>
-                      <td className="py-5 px-6 text-foreground text-right text-base">{data.fridayPrice}</td>
-                      <td className="py-5 px-6 text-foreground text-right text-base">{data.saturdayPrice}</td>
-                    </tr>
-                  </tbody>
-                </table>
+            {/* Mobile: Weekday-wise stacked table (no horizontal scroll) */}
+            <div className="md:hidden bg-card border border-border/50 shadow-sm overflow-hidden" style={{ borderRadius: "16px" }}>
+              <div className="flex items-baseline justify-between gap-3 bg-secondary/50 border-b border-border/50 px-5 py-4">
+                <div className="min-w-0">
+                  <p className="text-foreground font-medium text-base leading-tight">{data.name}</p>
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-[0.16em] mt-0.5">{data.category}</p>
+                </div>
+                <span className="shrink-0 text-xs text-muted-foreground">{data.occupancy}</span>
               </div>
+              <div className="divide-y divide-border/30 px-5">
+                <div className="flex items-center justify-between py-3.5 text-sm">
+                  <span className="uppercase tracking-[0.12em] text-xs font-medium text-muted-foreground">Sun–Thu</span>
+                  <span className="text-foreground font-semibold tabular-nums text-base">{data.sunThuPrice}</span>
+                </div>
+                <div className="flex items-center justify-between py-3.5 text-sm">
+                  <span className="uppercase tracking-[0.12em] text-xs font-medium text-muted-foreground">Friday</span>
+                  <span className="text-foreground font-semibold tabular-nums text-base">{data.fridayPrice}</span>
+                </div>
+                <div className="flex items-center justify-between py-3.5 text-sm">
+                  <span className="uppercase tracking-[0.12em] text-xs font-medium text-muted-foreground">Saturday</span>
+                  <span className="text-foreground font-semibold tabular-nums text-base">{data.saturdayPrice}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Desktop & Tablet: Original full-width table */}
+            <div className="hidden md:block overflow-x-auto bg-card border border-border/50 shadow-sm" style={{ borderRadius: "16px" }}>
+              <table className="w-full text-left text-sm whitespace-nowrap">
+                <thead>
+                  <tr className="border-b border-border/50 bg-secondary/50 text-muted-foreground">
+                    <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs">Cottage</th>
+                    <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs">Occupancy</th>
+                    <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs text-right">Sun–Thu</th>
+                    <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs text-right">Friday</th>
+                    <th className="py-5 px-6 font-medium uppercase tracking-wider text-xs text-right">Saturday</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/30">
+                  <tr className="hover:bg-secondary/30 transition-colors">
+                    <td className="py-5 px-6 text-foreground font-medium text-base">
+                      {data.name}
+                      <span className="text-xs text-muted-foreground font-normal ml-2 tracking-wider uppercase">
+                        {data.category}
+                      </span>
+                    </td>
+                    <td className="py-5 px-6 text-muted-foreground text-sm">{data.occupancy}</td>
+                    <td className="py-5 px-6 text-foreground text-right text-base">{data.sunThuPrice}</td>
+                    <td className="py-5 px-6 text-foreground text-right text-base">{data.fridayPrice}</td>
+                    <td className="py-5 px-6 text-foreground text-right text-base">{data.saturdayPrice}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
               <div className="grid md:grid-cols-2 gap-10 mt-10 text-sm">
                 <div className="bg-card p-6 rounded-2xl border border-border/50 shadow-sm">
@@ -219,26 +264,7 @@ export default async function RoomPage({ params }: PageProps) {
         {/* Day Package Section */}
         <DayPackage embedded />
 
-        {/* Gallery Section */}
-        {data.gallery && data.gallery.length > 0 && (
-          <section className="mt-20 border-t border-border/60 pt-16">
-            <h2 className="font-display text-3xl mb-10 text-center">Room Details Gallery</h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              {data.gallery.map((img, index) => (
-                <div key={index} className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-sm group">
-                  <Image
-                    src={img}
-                    alt={`${data.name} detail gallery ${index + 1}`}
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+
       </main>
 
       {/* Footer */}
