@@ -253,10 +253,6 @@ export default async function RoomPage({ params }: PageProps) {
                     </li>
                     <li className="flex gap-3">
                       <div className="w-1.5 h-1.5 rounded-full bg-[color:var(--gold)] mt-2 shrink-0" />
-                      <span><strong className="text-foreground font-medium">No Wi-Fi Available:</strong> Wi-Fi is not available in the cottages or resort premises.</span>
-                    </li>
-                    <li className="flex gap-3">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[color:var(--gold)] mt-2 shrink-0" />
                       <span>Tariffs are dynamic and subject to change; taxes as applicable.</span>
                     </li>
                   </ul>
