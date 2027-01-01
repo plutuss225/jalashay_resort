@@ -12,6 +12,7 @@ import {
   CTA,
   Footer,
 } from "@/components/home";
+import { DisconnectBanner } from "@/components/common/DisconnectBanner";
 import backwater from "@/assets/sliderImage/slider-5.webp";
 
 export default function Page() {
@@ -31,6 +32,7 @@ export default function Page() {
         <Experiences />
         {/* <Itinerary /> */}
         <Dining />
+        <DisconnectBanner />
         {/* <Amenities /> */}
         <Testimonials />
         <CTA />
