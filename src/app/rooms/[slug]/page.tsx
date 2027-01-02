@@ -75,7 +75,10 @@ export default async function RoomPage({ params }: PageProps) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent z-10" />
         <div className="absolute bottom-12 left-0 right-0 z-20 max-w-6xl mx-auto px-6">
-          <span className="bg-black/50 backdrop-blur-sm text-white/95 text-[10px] uppercase tracking-[0.15em] px-4 py-1.5 rounded-full font-medium border border-white/20">
+          <span
+            style={{ borderRadius: "16px" }}
+            className="inline-block max-w-full bg-black/50 backdrop-blur-sm text-white/95 text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.15em] leading-relaxed px-3.5 sm:px-4 py-1.5 font-medium border border-white/20"
+          >
             {data.tag}
           </span>
           <h1 className="font-display text-white text-5xl md:text-7xl leading-tight mt-4">
